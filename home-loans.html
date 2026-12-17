@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Apply Online | The Sheila Duncan Group</title>
+<!-- ============================================================
+     THE SHEILA DUNCAN GROUP — Home Loan Application (Sheila Duncan)
+     Paste into a GHL custom code element on its own page (path: home-loans).
+     SETUP: put the GHL Inbound Webhook URL in CONFIG.webhookUrl below.
+     Do NOT put the chat widget on this page (A2P checklist).
+     ============================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+/* GHL builder wrappers: let the app run full width (harmless outside GHL) */
+.c-section,.c-row,.c-column,.c-wrapper,.inner,.hl_page-preview--content{max-width:100%!important;padding-left:0!important;padding-right:0!important}
+   THEME — change these 4 lines to re-brand for any loan officer
+   ============================================================ */
+:root{
+  --accent:#8C2350;        /* progress bar + logo mark */
+  --ink:#17161c;           /* headings, buttons, selected states */
+  --card:#f5f5f7;          /* option cards + input fields */
+  --card-hov:#ededf1;
+
+  --paper:#ffffff;
+  --line:#e7e7ec;
+  --mut:#5b5a63;
+  --warn:#8a6a12;
+  --warn-bd:#c9a13f;
+  --ok:#1d7a3f;
+  --r:16px;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Plus Jakarta Sans',-apple-system,'Segoe UI',Roboto,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit}
+input,select{font-family:inherit}
+
+/* ---------- Header ---------- */
+header.site{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:26px 48px;
+}
+.logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:20px;letter-spacing:-.02em;line-height:1.05}
+.lock{display:flex;flex-direction:column;line-height:1}
+.lock small{font-size:7.5px;letter-spacing:.32em;font-weight:700;color:#6a6972;text-transform:uppercase}
+.lock b{font-size:24px;font-weight:800;letter-spacing:-.045em;margin:1px 0}
+.lock i{font-style:normal;font-size:8px;letter-spacing:.4em;font-weight:700;text-transform:uppercase;border-top:2px solid var(--accent);padding-top:3px}
+.logo svg{color:var(--accent);width:34px;height:34px;flex:0 0 34px}
+.logo small{display:block;font-weight:500;font-size:11px;color:#8a8992;letter-spacing:.04em;text-transform:uppercase}
+.hbadge{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--ok);background:#e9f5ec;padding:9px 16px;border-radius:99px}
+.hbadge svg{width:18px;height:18px}
+.hright{display:flex;align-items:center;gap:8px;margin-left:10px}
+@media (max-width:420px){.hright{gap:6px}.hright .hbadge{padding:7px 10px;font-size:12px}.hright .hbadge svg{display:none}}
+.langbtn{font:inherit;font-weight:700;font-size:13px;color:var(--ink,#17161c);background:#fff;border:1.5px solid #e2e2e8;border-radius:99px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.langbtn:hover{border-color:#8C2350;color:#8C2350}
+
+/* reassurance note under option cards (ITIN / work permit) */
+.notecard{display:none;align-items:flex-start;gap:10px;background:#e9f5ec;color:#1a5c31;border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.5;margin:2px 0 14px;animation:up .3s ease}
+.notecard.show{display:flex}
+.notecard svg{width:20px;height:20px;flex:0 0 20px;margin-top:1px}
+
+/* gentle tip shown above the options (family co-borrower, income tip) */
+.infocard{display:flex;align-items:flex-start;gap:12px;background:#fdf6e7;border:1px solid #f1e0b8;color:#3f3416;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.5;margin:-8px 0 22px}
+.infocard .ii{font-size:20px;line-height:1.2;flex:0 0 auto;color:#a8740f}
+.infocard .ii svg{width:22px;height:22px;display:block;margin-top:1px}
+.infocard b{display:block;font-weight:700;margin-bottom:2px;color:#2e2610}
+.infocard p{margin:0}
+
+/* buying-power calculator */
+.calc{align-self:stretch;border:1px solid var(--line);border-radius:16px;padding:20px;margin:4px 0 8px;animation:up .4s ease}
+.calc h4{margin:0 0 3px;font-size:17px;font-weight:600}
+.calc .csub{margin:0 0 16px;font-size:13px;color:#6a6972}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cgrid .field{margin-bottom:0;padding:10px 14px 8px}
+.cgrid .field input{font-size:15.5px}
+.rate-row{display:flex;align-items:center;gap:14px;margin:16px 2px 6px;font-size:14px;font-weight:500;color:#37363e}
+.rate-row output{font-weight:700;color:var(--ink);min-width:52px}
+.rate-row input[type=range]{flex:1;accent-color:var(--ink);height:4px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.pcard{background:var(--card);border-radius:14px;padding:16px 18px}
+.pcard .pname{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:600}
+.pcard .ptag{font-size:11.5px;font-weight:600;color:#1a5c31;background:#e9f5ec;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.pcard .pamt{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:9px 0 3px}
+.pcard .ppay{font-size:13px;color:#5b5a63}
+.pcard .plim{font-size:12.5px;color:var(--warn);margin-top:8px;line-height:1.45}
+.cnote{font-size:12px;color:#8a8992;margin:14px 2px 0;line-height:1.6}
+
+/* ---------- Progress ---------- */
+.progress-wrap{max-width:780px;margin:30px auto 0;padding:0 24px}
+.agentbar{max-width:732px;margin:14px auto 0;padding:11px 14px;background:#fff6e5;border:1px solid #f0d49a;border-radius:12px;font-size:13.5px;line-height:1.45;color:#5a4300}
+@media (max-width:780px){.agentbar{margin:12px 16px 0}}
+.agentbar .agentback{display:inline-block;margin-top:8px;padding:7px 14px;border:1px solid #d9b866;border-radius:999px;background:#fff;color:#5a4300;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.agentbar .agentback:hover{background:#fffaf0}
+.agentbar.sent{background:#e9f7ef;border-color:#9fd8b6;color:#0b5a32}
+.agentbar.warn{background:#fdecef;border-color:#f3b9c3;color:#7a0a1e}
+.agentbar .agentnext{background:#8C2350;border-color:#8C2350;color:#fff;font-size:15px;padding:10px 18px}
+.agentbar .agentnext:hover{background:#6A1B3D}
+.agent-done{display:flex;flex-direction:column;gap:12px;align-items:stretch;margin:18px 0 6px;padding:18px;border:1px solid #e7e7ec;border-radius:18px;background:#fff}
+.agent-done h2{margin:0;font-size:18px}
+.agent-done p{margin:0;font-size:14.5px;line-height:1.5;color:#4c4b53}
+.agent-done .next{width:100%;margin:0}
+#callbar.flash{animation:cbflash 1.2s ease 2}
+html:root body .next.alt{background:#fff!important;color:#17161c;border:1.5px solid #d6d5dd}
+html:root body .next.alt:hover{background:#f6f6f8!important}
+@keyframes cbflash{0%,100%{background:rgba(255,255,255,.97)}50%{background:#fff3c4}}
+/* Agent mode (opened from the Call Screener): pause or cancel at any time, what's filled in is saved (v1.70.0) */
+#callbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.97);border-top:1px solid #e7e7ec;box-shadow:0 -6px 18px rgba(0,0,0,.05);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+#callbar .in{max-width:732px;margin:0 auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#callbar .who{font-size:12.5px;color:#6b6a72;margin-left:auto}
+#callbar button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #d6d5dd;background:#fff;color:#17161c;border-radius:999px;padding:9px 15px;font-size:14px;font-weight:700;cursor:pointer}
+#callbar button:hover{border-color:#17161c}
+#callbar .cb-end{background:#17161c;border-color:#17161c;color:#fff;padding:10px 20px}
+.pdlg .endgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
+.pdlg .endgrid button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1.5px solid #d6d5dd;background:#fff;border-radius:16px;padding:14px;font-size:15.5px;font-weight:800;color:#17161c;cursor:pointer;min-height:64px}
+.pdlg .endgrid button:hover{border-color:#17161c;background:#f7f7f9}
+.pdlg .endgrid button small{font-size:12.5px;font-weight:600;color:#6b6a72}
+.pdlg .endgrid button.main{grid-column:1/-1;background:#17161c;border-color:#17161c;color:#fff}
+.pdlg .endgrid button.main small{color:#d8d7de}
+.pdlg .chg{background:none;border:0;padding:0;font-size:13px;font-weight:700;color:#17161c;text-decoration:underline;cursor:pointer}
+.pdlg .when{display:none;margin:8px 0 4px}.pdlg .when.on{display:block}
+.pdlg .notein{width:100%;box-sizing:border-box;border:1.5px solid #e7e7ec;border-radius:12px;padding:10px 12px;font-size:14px}
+body.hascallbar{padding-bottom:84px}
+.pdlg-ov{position:fixed;inset:0;z-index:120;background:rgba(20,20,26,.45);display:flex;align-items:flex-end;justify-content:center}
+@media (min-width:640px){.pdlg-ov{align-items:center}}
+.pdlg{background:#fff;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom));color:#17161c}
+@media (min-width:640px){.pdlg{border-radius:20px}}
+.pdlg h2{margin:0 0 6px;font-size:22px;letter-spacing:-.01em}
+.pdlg p.sub{margin:0 0 14px;color:#4a4952;font-size:14.5px;line-height:1.5}
+.pdlg .lbl{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8a8992;margin:14px 0 8px}
+.pdlg .pd-chips{display:flex;flex-wrap:wrap;gap:8px}
+.pdlg .pd-chips button{border:1.5px solid #d6d5dd;background:#fff;border-radius:999px;padding:8px 13px;font-size:14px;font-weight:600;color:#17161c;cursor:pointer}
+.pdlg .pd-chips button[aria-pressed="true"]{background:#17161c;border-color:#17161c;color:#fff}
+.pdlg input,.pdlg textarea{width:100%;box-sizing:border-box;border:1.5px solid #e7e7ec;border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;margin-top:8px;background:#f5f5f7}
+.pdlg textarea{min-height:64px;resize:vertical}
+.pdlg .pmsg{color:#b4232f;font-size:14px;min-height:1.2em;margin:8px 0 0}
+.pdlg .pd-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.pdlg .pd-acts button{flex:1;height:52px;border-radius:999px;font-size:16px;font-weight:600;cursor:pointer;border:0;background:#17161c;color:#fff;padding:0 20px}
+.pdlg .pd-acts .back{background:#fff;color:#17161c;border:1.5px solid #d6d5dd}
+.pdlg .pd-acts .red{background:#8C2350}
+.track{height:4px;background:#e9e9ee;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:3%;background:var(--accent);border-radius:99px;transition:width .5s cubic-bezier(.3,.7,.3,1)}
+.prog-row{display:flex;align-items:center;justify-content:space-between;margin-top:12px;min-height:38px}
+.backbtn{width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:#2a2930;display:grid;place-items:center;cursor:pointer;transition:background .15s}
+.backbtn:hover{background:#f1f1f4}
+.backbtn svg{width:22px;height:22px}
+.pct{font-size:14px;font-weight:500;color:#3f3e46}
+.hiddenv{visibility:hidden}
+/* Nightly preview: on the first question the progress bar is hidden; take it out of the layout so the goal choices
+   are not pushed down by an empty band (about 120 px on a phone). It comes back from the second question on. */
+.progress-wrap.hiddenv{display:none}
+
+/* ---------- Stage ---------- */
+main{min-height:60vh}
+#stage{max-width:562px;margin:52px auto 90px;padding:0 24px}
+#stage.chat-mode{max-width:760px;margin-top:34px}
+
+.step{animation:up .4s cubic-bezier(.2,.7,.3,1)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#eef0fb;color:#3b3f58;padding:8px 14px;border-radius:99px;font-size:14px;font-weight:500}
+.badge.ok{background:#e9f5ec;color:#1a5c31}
+.badge svg{width:16px;height:16px}
+
+h1.title{font-size:clamp(28px,4.8vw,36px);font-weight:600;letter-spacing:-.015em;line-height:1.22;margin:0 0 12px}
+.question{font-size:17px;font-weight:600;color:#2b2a31;margin:26px 0 22px}
+.hint{font-size:16px;font-weight:400;color:#4a4952;margin:-2px 0 24px}
+
+/* ---------- Option cards ---------- */
+.opt{
+  display:flex;align-items:center;gap:16px;
+  background:var(--card);border:1.5px solid transparent;border-radius:var(--r);
+  padding:19px 22px;margin-bottom:14px;cursor:pointer;user-select:none;
+  transition:background .15s,border-color .15s,transform .06s;
+}
+.opt:hover{background:var(--card-hov)}
+.opt:active{transform:scale(.995)}
+.opt .ic{width:24px;height:24px;flex:0 0 24px;color:var(--ink)}
+.opt .lb{font-size:16.5px;font-weight:500}
+.opt .circ{margin-left:auto;width:26px;height:26px;flex:0 0 26px;border-radius:50%;border:1.5px solid #b7b6c0;background:#fff;display:grid;place-items:center;transition:border-color .15s}
+.opt.sel{background:#fff;border-color:var(--ink)}
+.opt.sel .circ{border-color:var(--ink)}
+.opt.sel .circ::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--ink)}
+.opt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* ---------- Fields ---------- */
+.field{
+  background:var(--card);border-radius:14px;padding:13px 18px 11px;margin-bottom:16px;
+  box-shadow:inset 0 0 0 1.5px transparent;transition:background .15s,box-shadow .15s;position:relative;
+}
+.field label{display:block;font-size:13px;font-weight:500;color:#5b5a63;margin-bottom:2px}
+.inrow{display:flex;align-items:center;gap:6px}
+.inrow .pre{font-size:17px;font-weight:500;color:var(--ink)}
+.field input,.field select{width:100%;border:0;outline:0;background:transparent;font-size:17px;font-weight:500;color:var(--ink);padding:2px 0}
+.field input::placeholder{color:#a3a2ac;font-weight:400}
+.field:focus-within{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.field.err{background:#fff;box-shadow:inset 0 0 0 1.5px var(--warn-bd)}
+.field select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:26px}
+.field .chev{position:absolute;right:16px;top:50%;transform:translateY(-25%);pointer-events:none;color:#6a6972;width:18px;height:18px}
+.dobrow{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:10px}
+.dobrow .field{margin-bottom:0}
+.skipbtn{display:block;margin:14px auto 0;background:none;border:none;color:#6a6972;font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline;font-family:inherit}
+.skipbtn:hover{color:#17161c}
+.done-card{text-align:center;padding-top:26px}
+.done-check{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#e7f5ee;display:grid;place-items:center;color:#0f8a4d}
+.done-check svg{width:30px;height:30px}
+.est-card{text-align:center;background:#f6f5f3;border-radius:22px;padding:22px 18px;margin:22px auto 18px;max-width:440px}
+.est-k{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#5b5a62}
+.est-n{font-size:clamp(34px,9vw,46px);font-weight:800;letter-spacing:-.045em;line-height:1.02;margin:8px 0 10px;color:#17161c}
+.est-n b{white-space:nowrap;font-weight:800}
+.est-n span{color:#b9b6b0;font-weight:700}
+.est-p{margin:0 0 8px;font-size:15px;line-height:1.5;color:#2c2b31}
+.est-fine{margin:10px 0 0;font-size:11.5px;line-height:1.5;color:#6a6972}
+.done-links{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+.done-links .call-btn{background:#8C2350;color:#fff;width:100%}
+.done-links .call-btn:hover{background:#6A1B3D}
+.done-links .call-btn.call-alt{background:#fff;color:#8C2350!important;border:2px solid #8C2350}
+.done-links .call-btn.call-alt:hover{background:#F7F0F3}
+html:root body .done-links .next.call-alt{background:#fff!important;color:#8C2350!important}
+.homes-tip{text-align:center;margin:0 0 4px}
+.done-back{color:#8C2350;font-weight:800;text-decoration:none;padding:8px 4px}
+.acct-card{border:2px solid #8C2350;border-radius:18px;padding:18px 18px 14px;margin:18px 0 6px;text-align:center;background:#F9F4F6;animation:up .4s ease}
+.acct-k{font-size:18px;font-weight:800;color:#17161c}
+.acct-k svg{width:22px;height:22px;vertical-align:-5px;margin-right:6px;color:#1a7f3c}
+.look .reels-btn svg{width:18px;height:18px;flex:0 0 18px}
+.look .h i svg{width:9px;height:9px;vertical-align:-1px;margin-right:3px}
+.acct-p{margin:6px auto 14px;max-width:420px;font-size:14.5px;line-height:1.5;color:#4c4b53}
+.acct-card .acct-btn{background:#8C2350;color:#fff;width:100%;border:0}
+.acct-card .acct-btn:hover{background:#6A1B3D}
+.acct-f{margin:10px 0 0;font-size:12.5px;color:#6a6972}
+.done-back:hover{text-decoration:underline}
+.look{max-width:520px;margin:6px auto 0;text-align:center}
+.look h2{font-size:22px;letter-spacing:-.03em;margin:4px 0 6px;font-weight:800}
+.look>p{margin:0 0 14px;color:#45444c;font-size:15px;line-height:1.5}
+.look .strip{display:flex;flex-direction:column;gap:10px;margin:0 0 16px;text-align:left}
+.look .hm-card{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px solid #e6e6ec;border-radius:16px;padding:10px}
+.look .hm-img{width:84px;height:84px;border-radius:12px;background:#ecebe8 center/cover no-repeat;flex:0 0 84px;display:block;text-decoration:none;position:relative}
+.look .hm-bd{flex:1;min-width:0}
+.look .hm-pr{font-size:17px;font-weight:800;color:#17161c;text-decoration:none;display:block}
+.look .hm-sp{font-size:13px;color:#55545e;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.look .hm-ad{font-size:12.5px;color:#76757f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.look .hm-tour{min-height:44px;padding:0 13px;border-radius:10px;border:1.5px solid #8C2350;background:#fff;color:#8C2350;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
+.look .hm-tour.sent{border-color:#1a7f3c;background:#e9f5ec;color:#1a7f3c;cursor:default}
+.look .hm-days{display:flex;gap:6px;margin:-4px 0 6px;flex-wrap:wrap}
+.look .hm-days button{flex:1 1 92px;min-height:44px;border-radius:10px;border:1px solid #d5d5de;background:#fff;font-size:12.5px;font-weight:700;color:#17161c;cursor:pointer}
+.look .h{position:relative;display:block;border-radius:16px;overflow:hidden;height:84px;background:#ecebe8 center/cover no-repeat;text-decoration:none;color:#fff;text-align:left}
+.look .h::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.72))}
+.look .h b{position:absolute;left:9px;right:9px;bottom:22px;z-index:1;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.look .h small{position:absolute;left:9px;right:9px;bottom:7px;z-index:1;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.look .h i{position:absolute;top:8px;left:8px;z-index:1;font-style:normal;font-size:10.5px;font-weight:800;background:rgba(0,0,0,.55);padding:3px 7px;border-radius:99px}
+.look .h.sk{animation:lk 1.2s ease-in-out infinite alternate}@keyframes lk{to{opacity:.55}}
+.look .reels-btn{background:#17161c;color:#fff;width:100%}.look .reels-btn:hover{background:#000}
+.look .tip{font-size:12.5px;color:#6a6972;margin:10px 0 0}
+.call-btn{display:flex;align-items:center;justify-content:center;text-decoration:none;max-width:420px;margin-left:auto;margin-right:auto}
+.msg{display:none;color:var(--warn);font-size:14.5px;font-weight:500;margin:-6px 0 16px 20px}
+.msg.show{display:block}
+.helper{font-size:14px;color:#5b5a63;margin:-6px 0 16px 20px;min-height:18px}
+
+/* ---------- Buttons ---------- */
+.next{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-width:200px;height:62px;padding:0 36px;margin-top:30px;
+  border:0;border-radius:999px;background:var(--ink);color:#fff;
+  font-size:16.5px;font-weight:600;cursor:pointer;
+  transition:background .15s,transform .06s;
+}
+.next:hover{background:#000}
+.next:active{transform:scale(.98)}
+.next[disabled]{opacity:.7;cursor:default}
+.spin{width:18px;height:18px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* ---------- Fine print / consent ---------- */
+.fineprint{font-size:13px;color:#4c4b53;line-height:1.6;margin-top:22px}
+.fineprint p{margin:0 0 14px}
+.fineprint a{color:inherit}
+.consent{display:flex;align-items:flex-start;gap:10px;margin-top:4px;font-size:14px;color:#37363e;line-height:1.45;cursor:pointer;user-select:none}
+.consent input{width:18px;height:18px;margin-top:1px;accent-color:var(--ink);flex:0 0 18px;cursor:pointer}
+
+/* ---------- Chat phase ---------- */
+.chatcard{
+  background:#fff;border-radius:22px;
+  box-shadow:0 12px 44px rgba(20,20,30,.10),0 2px 8px rgba(20,20,30,.05);
+  padding:24px 24px 0;display:flex;flex-direction:column;height:min(74vh,700px);
+  animation:up .4s cubic-bezier(.2,.7,.3,1);
+}
+.chatscroll{flex:1;overflow-y:auto;display:flex;flex-direction:column;padding:6px 8px 16px;scroll-behavior:smooth}
+.greet{text-align:center;padding:6px 0 10px}
+.greet h2{font-size:24px;font-weight:600;margin:14px 0 7px;letter-spacing:-.01em}
+.greet p{font-size:13px;color:#6a6972;line-height:1.55;max-width:430px;margin:0 auto}
+.greet p a{color:inherit}
+
+.bub{max-width:78%;padding:14px 18px;border-radius:16px;font-size:15.5px;line-height:1.55;margin:9px 0;white-space:pre-line}
+.bub.bot{background:var(--card);color:#26252c;border-top-left-radius:6px;align-self:flex-start}
+.bub.user{background:var(--ink);color:#fff;font-weight:600;border-top-right-radius:6px;align-self:flex-end}
+
+.chips{display:flex;flex-direction:column;align-items:flex-end;gap:10px;margin:8px 0;align-self:flex-end}
+.chip{border:1.5px solid #d6d5dd;background:#fff;border-radius:999px;padding:11px 20px;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--ink)}
+
+.task{align-self:flex-start;max-width:82%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:11px 0}
+.task h4{margin:0 0 10px;font-size:14.5px;font-weight:600}
+.task h4 span{color:#7a7982;font-weight:500}
+.trow{display:flex;align-items:center;gap:9px;font-size:14px;color:#4c4b53;padding:3px 0}
+.trow svg{width:16px;height:16px;flex:0 0 16px}
+.trow.done{color:var(--ok)}
+.trow.dim{color:#a9a8b1}
+
+.typing{align-self:flex-start;display:inline-flex;gap:5px;background:var(--card);padding:15px 17px;border-radius:16px;border-top-left-radius:6px;margin:9px 0}
+.typing i{width:7px;height:7px;border-radius:50%;background:#a7a6b0;animation:blink 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}
+.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+
+.chatbar{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:15px 6px 17px;margin-top:auto}
+.chatbar input{flex:1;border:0;outline:0;background:transparent;font-size:16px;font-weight:500;color:var(--ink)}
+.chatbar input::placeholder{color:#a3a2ac;font-weight:400}
+.send{width:46px;height:46px;border:0;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;transition:opacity .15s,background .15s}
+.send:hover{background:#000}
+.send[disabled]{opacity:.3;cursor:default}
+.send svg{width:19px;height:19px}
+
+.success{align-self:stretch;border:1px solid var(--line);border-radius:16px;padding:24px 22px;margin:12px 0 20px;text-align:center;animation:up .4s ease}
+.success .ok-ic{width:56px;height:56px;color:var(--ok);margin:0 auto 8px}
+.success h3{margin:4px 0 6px;font-size:20px;font-weight:600}
+.success p{margin:0 auto;font-size:14.5px;color:#4c4b53;max-width:420px;line-height:1.55}
+.recap{margin:18px auto 6px;max-width:430px;text-align:left;font-size:14.5px}
+.recap div{display:flex;justify-content:space-between;gap:18px;padding:7px 2px;border-bottom:1px dashed #e7e7ec}
+.recap div span{color:#6a6972}
+.recap div b{font-weight:600;text-align:right}
+.restart{margin-top:20px;height:52px;min-width:0;padding:0 28px;font-size:15px}
+
+/* ---------- Footer ---------- */
+footer.legal{max-width:900px;margin:24px auto 46px;padding:0 24px;text-align:center;font-size:12.5px;color:#8a8992;line-height:1.65}
+
+/* ---------- Mobile ---------- */
+@media (max-width:640px){
+  header.site{padding:18px 20px}
+  .hbadge{padding:8px 12px;font-size:12.5px}
+  .langbtn{padding:7px 10px;font-size:12.5px}
+  #stage{margin-top:36px}
+  .progress-wrap.hiddenv + main #stage{margin-top:22px}
+  .next{width:100%}
+  .bub{max-width:88%}
+  .chatcard{height:72vh;padding:16px 14px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+/* Dec 2026: footer links get a 44px tap area on phones (same look) */
+@media (max-width:640px){footer a{display:inline-flex;align-items:center;min-height:44px}footer nav{row-gap:0}}
+</style>
+<style id="mfr-ds">
+/* ============================================================
+   Design system — the look from the Stitch redesign (Nov 2026), applied INSIDE THE APP only
+   (jag-track.js adds html:root and loads this file when a page runs in the app).
+   The public website keeps its current look until this is approved there too.
+
+   Tokens: red #8C2350 (pressed #6A1B3D, tint #F1E5EA), ink #17161C, body #52505B, lines #E5E7EB,
+   canvas #F8F9FA, cards white + hairline + soft shadow, emerald #047857 on #ECFDF5 for money/trust.
+   Shapes: buttons 14px, cards 16px, inputs 8px, chips and badges pill. Font: Plus Jakarta Sans.
+   Every page names its colours a little differently (--buy, --red, --accent…): all are mapped here.
+   ============================================================ */
+
+html:root{
+  --ds-red:#8C2350; --ds-red-d:#6A1B3D; --ds-red-t:#F1E5EA; --ds-red-t2:#F7F0F3;
+  --ds-ink:#17161C; --ds-body:#52505B; --ds-line:#E5E7EB; --ds-line2:#F0F1F3; --ds-canvas:#F8F9FA;
+  --ds-ok:#047857; --ds-ok-t:#ECFDF5; --ds-ok-solid:#10B981;
+  --ds-sh1:0 2px 8px rgba(23,22,28,.04); --ds-sh2:0 4px 16px rgba(23,22,28,.08); --ds-sh3:0 -8px 24px rgba(23,22,28,.12);
+  /* the pages' own names → the system */
+  --ink:#17161C; --muted:#52505B; --line:#E5E7EB;  /* --card / --soft stay the page's own: some pages use them for grey text */
+  --buy:#8C2350; --buy-d:#6A1B3D; --red:#8C2350; --red-d:#6A1B3D; --red-t:#F1E5EA;
+  --accent:#8C2350; --accent-d:#6A1B3D; --accent-t:#F1E5EA;
+  --ok:#047857; --ok-t:#ECFDF5; --ok-bg:#ECFDF5; --green:#047857; --green-t:#ECFDF5;
+}
+html:root body{font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}  /* text colour stays the page's own: Reels is white on dark */
+
+/* ---------- top bar: one white bar with a soft shadow (level 2) ---------- */
+html:root body>header,html:root header.bar{background:#fff!important;border-bottom:0!important;box-shadow:var(--ds-sh2);position:relative;z-index:50}
+
+/* ---------- buttons ---------- */
+/* primary: red, 14px corners, 48px tall */
+html:root .bigbtn,html:root .next,html:root button.cta:not(.ghost),html:root a.cta:not(.ghost),html:root button.go,html:root a.go:not(.reel-go),html:root .ja-btn,html:root .jq-go,
+html:root .evalbtn,html:root .jp-b.go,html:root .account .btn:not(.ghost),html:root .btn:not(.ghost):not(.sec):not(.out){
+  border-radius:14px!important;min-height:48px;font-weight:700;letter-spacing:0;box-shadow:none}
+html:root .bigbtn,html:root .ja-btn,html:root .jq-go,html:root .evalbtn,html:root .jp-b.go{background:var(--ds-red)!important;color:#fff!important}
+html:root .bigbtn:active,html:root .ja-btn:active,html:root .jq-go:active,html:root .next:active,html:root button.cta:active,html:root button.go:active{background:var(--ds-red-d)!important}
+/* secondary: white with a red outline */
+html:root .outbtn,html:root .ghost,html:root .jp-b:not(.go){border-radius:14px!important;min-height:48px;font-weight:700}
+html:root .outbtn,html:root .jp-b:not(.go){background:#fff!important}
+html:root .ghost{border:1px solid var(--ds-line)!important}
+html:root .outbtn{border:1.5px solid var(--ds-red)!important;color:var(--ds-red)!important}
+html:root .outbtn:active{background:var(--ds-red-t2)!important}
+
+/* ---------- chips (filters, quick picks): white pills; on = red tint ---------- */
+html:root .chip2{height:36px;border:1px solid var(--ds-line)!important;background:#fff!important;color:var(--ds-body)!important;font-weight:600!important;box-shadow:var(--ds-sh1)}
+html:root .chip2.on,html:root .chip2[aria-pressed="true"],html:root .chip2:not(.qk)[data-k]{background:var(--ds-red-t)!important;border-color:var(--ds-red)!important;color:var(--ds-red)!important}
+html:root .chip2 svg{stroke:currentColor}
+html:root .jq-ch button{border-width:1px;border-color:var(--ds-line);font-weight:600}
+html:root .jq-ch button[aria-pressed="true"]{background:var(--ds-red-t);border-color:var(--ds-red);color:var(--ds-red)}
+html:root .jq-ch button.big{border-radius:16px}
+
+/* ---------- search box ---------- */
+html:root .q{background:var(--ds-canvas)!important;border:1px solid var(--ds-line)!important;border-radius:14px!important;height:48px}
+
+/* ---------- listing cards (search, saved): white, hairline, soft shadow, 16px ---------- */
+html:root .c{border-radius:16px!important;border:1px solid var(--ds-line)!important;box-shadow:var(--ds-sh1)!important;background:#fff}
+html:root .c .pr{color:var(--ds-ink)}
+/* the monthly estimate as the emerald money badge */
+html:root .c .pm{display:inline-block!important;background:var(--ds-ok-t);color:var(--ds-ok)!important;border-radius:99px;padding:3px 9px!important;font-size:12.5px!important;font-weight:700!important;vertical-align:middle}
+/* Reels: the same money badge, solid emerald so it reads on top of the photo */
+html:root .reel .info .pm{background:var(--ds-ok)!important;color:#fff!important;border-radius:99px!important;padding:3px 10px!important}
+html:root .c .sp,html:root .c .ad{color:var(--ds-body)}
+html:root .tag{border-radius:99px!important}
+
+/* ---------- property page ---------- */
+html:root .stg-card{border-radius:24px 24px 0 0;box-shadow:var(--ds-sh3)}
+html:root .stg-est span,html:root .stg-est b{color:var(--ds-ok)}
+html:root .stg-est{display:inline-flex;align-self:flex-start;gap:4px;background:var(--ds-ok-t);color:var(--ds-ok);border-radius:99px;padding:5px 11px;font-weight:600}
+html:root .chips div{background:#fff!important;border:1px solid var(--ds-line)!important;border-radius:12px!important;box-shadow:var(--ds-sh1)}
+html:root .box,html:root .payr,html:root .evalbox{border-radius:16px!important;border:1px solid var(--ds-line)!important;box-shadow:var(--ds-sh1)!important}
+html:root .mbar{box-shadow:var(--ds-sh2);border-top:0!important}
+
+/* ---------- form fields: canvas fill, hairline, 8px; red outline on focus ---------- */
+html:root input[type="text"],html:root input[type="email"],html:root input[type="tel"],html:root input[type="number"],
+html:root input[type="search"],html:root input[type="password"],html:root input:not([type]),html:root select,html:root textarea{
+  background-color:var(--ds-canvas);border-color:var(--ds-line)}
+html:root input:focus,html:root select:focus,html:root textarea:focus{outline:none;border-color:var(--ds-red)!important;box-shadow:0 0 0 .5px var(--ds-red)}
+html:root .q input{background:transparent!important;box-shadow:none!important}
+
+/* ---------- reassurance / money notes in emerald ---------- */
+html:root .badge-ok,html:root .nocheck,html:root .nc{background:var(--ds-ok-t)!important;color:var(--ds-ok)!important}
+
+.lock{flex-direction:row!important;align-items:center!important;gap:10px}
+.lock small{display:none!important}
+.lock b{display:inline-flex!important;flex-direction:column;align-items:center;justify-content:center;
+  width:40px;height:40px;border-radius:11px;background:#17161c!important;color:#fff!important;
+  font-size:15px!important;font-weight:800!important;letter-spacing:-.02em!important;line-height:1!important;flex:0 0 40px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),0 1px 2px rgba(23,22,28,.18),0 4px 12px rgba(23,22,28,.10);transition:transform .15s ease}
+.lock b::after{content:"";display:block;width:16px;height:3px;border-radius:2px;background:#8C2350;margin-top:4px}
+.lock i{border:0!important;padding:0!important;margin:0!important;font-size:10px!important;font-weight:700!important;
+  letter-spacing:.2em!important;line-height:1.3!important;max-width:6.5em;text-align:left}
+a:hover .lock b{transform:translateY(-1px)}
+.logo .brok{display:none!important}
+
+/* Sheila: the name beside the mark */
+.lock i{max-width:none!important;letter-spacing:.12em!important;font-size:10.5px!important;line-height:1.35!important;text-transform:uppercase}
+.lock b{font-size:13px!important}
+</style>
+<style id="apply-stitch">
+/* Stitch client design (Nov 2026): red primary button, chosen answers in red with a check, one green reassurance card, phone help line */
+html:root body .next{background:#8C2350!important;color:#fff}
+html:root body .next:hover{background:#6A1B3D!important}
+html:root body .opt{background:#fff;border:1.5px solid #E5E7EB}
+html:root body .opt:hover{background:#FAFAFB}
+html:root body .opt.sel{background:#F7F0F3;border-color:#8C2350}
+html:root body .opt.sel .ic{color:#8C2350}
+html:root body .opt.sel .circ{border-color:#8C2350;background:#8C2350}
+html:root body .opt.sel .circ::after{width:11px;height:6px;border-radius:0;background:none;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:translateY(-1px) rotate(-45deg)}
+.ab-h{margin-bottom:10px}
+.ab-chk{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:7px}
+.ab-chk li{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:600;color:#1a5c31}
+.ab-chk svg{width:20px;height:20px;flex:none;color:#fff;background:#15803d;border-radius:50%;padding:3px;box-sizing:border-box}
+.ab-q{font-weight:600;color:#1a1a1a;margin:0 0 10px}
+.ab-story{margin-top:22px}
+.okcard{display:flex;gap:12px;align-items:flex-start;background:#ECFDF5;border:1px solid #CDEFDC;border-radius:16px;padding:14px 16px;margin:0 0 22px;color:#14532d}
+.okcard .okic{width:36px;height:36px;border-radius:50%;background:#047857;color:#fff;display:grid;place-items:center;flex:none}
+.okcard .okic svg{width:18px;height:18px}
+.okcard b{display:block;font-size:15px;font-weight:700;color:#047857}
+.okcard span{font-size:14px;line-height:1.45}
+.helpline{margin:16px 0 0;font-size:14.5px;color:#4a4952;text-align:center}
+.helpline a{color:#8C2350;font-weight:700;text-decoration:none;white-space:nowrap}
+</style>
+<meta name="description" content="Apply in about 5 minutes from your phone. No credit check to apply. Reviewed personally by Sheila Duncan, Federal Way, WA.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Home Loan Application — The Sheila Duncan Group">
+<meta property="og:description" content="Apply in about 5 minutes from your phone. No credit check to apply.">
+</head>
+<body>
+<div style="position:relative;z-index:50;background:#8C2350;color:#fff;text-align:center;font:600 14px/1.4 Karla,system-ui,sans-serif;padding:8px 16px">Preview: nothing typed here is sent to anyone</div>
+
+<header class="site">
+  <a class="logo" id="logoBox" href="index.html" style="text-decoration:none;color:inherit" aria-label="The Sheila Duncan Group home">
+    <span class="lock"><small>Federal Way, WA</small><b>SDG</b><i>The Sheila<br>Duncan Group</i></span>
+  </a>
+  <div class="hright">
+  <button type="button" class="langs langbtn" id="langBtn" hidden>English</button>
+  <div class="hbadge">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5v-6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>
+    <span>No credit check</span>
+  </div>
+  </div>
+</header>
+
+<div class="progress-wrap hiddenv" id="progWrap">
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <div class="prog-row">
+    <button class="backbtn" id="backBtn" aria-label="Go back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+    </button>
+    <div class="pct" id="pct">3%</div>
+  </div>
+</div>
+
+<main><div id="stage"></div></main>
+
+<footer class="legal" id="legalFoot"></footer>
+
+<script>
+/* ================================================================
+   CONFIG — everything a loan officer needs to change lives here
+   ================================================================ */
+const CONFIG = {
+  companyName : "The Sheila Duncan Group",
+  consentName : "The Sheila Duncan Group (Sheila Duncan)",
+  consentWho  : { es: "The Sheila Duncan Group (Sheila Duncan, Keller Williams Realty Puget Sound)", en: "The Sheila Duncan Group (Sheila Duncan, Keller Williams Realty Puget Sound)" },
+  tagline     : "Sheila Duncan",
+  nmls        : "Sheila Duncan, Licensed Washington Real Estate Broker (Lic. #121549) \u00b7 Keller Williams Realty Puget Sound",
+  subjectPrefix: "New Home Loan Application",
+  privacyUrl  : "privacy.html",
+  termsUrl    : "terms.html",
+  /* ===== SETUP: paste the Inbound Webhook URL from Sheila's GHL workflow ===== */
+  demo        : true,
+  homesUrl    : "https://kw.com/agent/sheila-duncan/431284",
+  webhookUrl  : "PASTE_GHL_WEBHOOK_URL_HERE",
+  phoneTel    : "2533458905",
+  phoneDisplay: "(253) 345-8905",
+  QUALIFY : {
+    minIncome    : 4500,
+    nurtureBelow : 3000
+  }
+};
+
+/* ---------------- boot header from config (footer + badge text are set by applyChrome, per language) ---------------- */
+document.title = "Solicite su préstamo | " + CONFIG.companyName;   // applyChrome switches it with the language
+
+/* ================================================================
+   ICONS
+   ================================================================ */
+function svg(inner, vb){
+  return '<svg viewBox="' + (vb||'0 0 24 24') + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
+}
+const IC = {
+  clock: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  percent: svg('<circle cx="12" cy="12" r="9"/><path d="m9 15 6-6"/><circle cx="9.3" cy="9.3" r=".9" fill="currentColor"/><circle cx="14.7" cy="14.7" r=".9" fill="currentColor"/>'),
+  house: svg('<path d="M3.5 11.5 12 4.5l8.5 7"/><path d="M5.8 10v9.5h12.4V10"/><path d="M10 19.5v-5h4v5"/>'),
+  coins: svg('<ellipse cx="12" cy="6.5" rx="6.5" ry="2.6"/><path d="M5.5 6.5v5c0 1.4 2.9 2.6 6.5 2.6s6.5-1.2 6.5-2.6v-5"/><path d="M5.5 11.5v5c0 1.4 2.9 2.6 6.5 2.6s6.5-1.2 6.5-2.6v-5"/>'),
+  multi: svg('<path d="M2.5 20V10l4.5-3.5L11.5 10v10"/><path d="M11.5 20V10l4.5-3.5L20.5 10v10"/><path d="M2 20h20"/>'),
+  condo: svg('<rect x="6" y="3.5" width="12" height="17" rx="1"/><path d="M9.5 7.5h.01M14.5 7.5h.01M9.5 11h.01M14.5 11h.01M9.5 14.5h.01M14.5 14.5h.01"/><path d="M10.5 20.5v-3h3v3"/>'),
+  mfg: svg('<path d="M4 15.5V9.8L12 5l8 4.8v5.7"/><path d="M3 15.5h18"/><circle cx="8" cy="18.3" r="1.7"/><circle cx="16" cy="18.3" r="1.7"/>'),
+  primary: svg('<path d="M4 11.5 12 5l8 6.5"/><path d="M6.2 10.2V20h11.6v-9.8"/><path d="M12 5V2.5h3.5V5"/><path d="M10 20v-4.5h4V20"/>'),
+  vacay: svg('<circle cx="12" cy="10" r="3.6"/><path d="M12 3v1.6M17 5l-1.1 1.1M7 5l1.1 1.1M19.4 10h-1.6M6.2 10H4.6"/><path d="M3 16.5h18M6 20h12"/>'),
+  invest: svg('<rect x="2.5" y="6.5" width="19" height="11" rx="1.5"/><circle cx="12" cy="12" r="2.7"/><path d="M6 10h.01M18 14h.01"/>'),
+  doc: svg('<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4"/><path d="M10 12.5h5M10 15.5h3"/>'),
+  search: svg('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/>'),
+  photos: svg('<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17 4.5-4.5 3 3 3.5-3.5 4 4"/>'),
+  key: svg('<circle cx="8" cy="14.5" r="4.5"/><path d="m11.3 11.2 8.2-8.2"/><path d="M16.5 6l2.5 2.5M14 8.5l2 2"/>'),
+  brief: svg('<rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M9 7.5V5.8A1.8 1.8 0 0 1 10.8 4h2.4A1.8 1.8 0 0 1 15 5.8v1.7"/><path d="M3 12.5h18"/>'),
+  person: svg('<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.5 3.6-5.4 7-5.4s6.2 1.9 7 5.4"/>'),
+  chair: svg('<path d="M6 12V6.5A2.5 2.5 0 0 1 8.5 4h7A2.5 2.5 0 0 1 18 6.5V12"/><path d="M4.5 12a1.8 1.8 0 0 1 1.8 1.8V16h11.4v-2.2A1.8 1.8 0 0 1 21 12"/><path d="M5.5 16v4M18.5 16v4"/>'),
+  clip: svg('<rect x="5.5" y="4.5" width="13" height="16" rx="1.6"/><path d="M9 4.5V3h6v1.5"/><path d="M9 10h6M9 13.5h6M9 17h3.5"/>'),
+  shield: svg('<path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5v-6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/>'),
+  chev: svg('<path d="m6 9 6 6 6-6"/>'),
+  sendUp: svg('<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>'),
+  check: svg('<circle cx="12" cy="12" r="9"/><path d="m8.2 12.3 2.5 2.5 5.1-5.4"/>'),
+  spinC: svg('<path d="M12 3a9 9 0 1 0 9 9"/>'),
+  /* Dec 2026: line icons in place of the emoji clients saw (Bible: line icons, no emoji) */
+  bulb: svg('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>'),
+  play: svg('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>')
+};
+const HOUSE_ART =
+'<svg width="180" height="96" viewBox="0 0 180 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+'<ellipse cx="34" cy="52" rx="16" ry="17" fill="#cfe3cd"/><ellipse cx="150" cy="58" rx="13" ry="14" fill="#dcebd9"/>' +
+'<rect x="52" y="30" width="62" height="52" fill="#b9b5d8"/><path d="M46 32 83 8l37 24z" fill="#8f8ab8"/>' +
+'<rect x="118" y="52" width="34" height="30" fill="#cac6e2"/><path d="M114 54l21-14 21 14z" fill="#a29dc6"/>' +
+'<rect x="60" y="40" width="9" height="13" fill="#fff"/><rect x="78" y="40" width="9" height="13" fill="#fff"/><rect x="96" y="40" width="9" height="13" fill="#fff"/>' +
+'<rect x="60" y="62" width="9" height="13" fill="#fff"/><rect x="96" y="62" width="9" height="13" fill="#fff"/>' +
+'<rect x="78" y="60" width="10" height="22" fill="#f0eef8"/><rect x="128" y="60" width="8" height="10" fill="#fff"/>' +
+'<path d="M14 84c40-7 112-7 152 0" stroke="#cdd8cb" stroke-width="3" stroke-linecap="round"/></svg>';
+
+/* ================================================================
+   STATE + STEP DEFINITIONS
+   ================================================================ */
+const A = {};                 // wizard answers
+const CHAT = {};              // chat-phase answers
+let idx = 0;
+
+const isBuy    = a => a.goal === 'Buy a home';
+const isRefi   = a => a.goal === 'Refinance';
+const isEquity = a => a.goal === 'Use my equity';
+
+const US_STATES = ['AL','AK','AZ','AR','CA','CO','CT','DE','DC','FL','GA','HI','ID','IL','IN','IA','KS','KY','LA','ME','MD','MA','MI','MN','MS','MO','MT','NE','NV','NH','NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT','VT','VA','WA','WV','WI','WY'];
+
+/* Who is the co-borrower? Returns the right way to say it, based on their answer. */
+function cap(t){ return t.charAt(0).toUpperCase() + t.slice(1); }
+function coRef(a){
+  var map = {
+    'Spouse/Partner': {en:'your spouse',        es:'su esposo(a)'},
+    'Son/Daughter':   {en:'your son or daughter', es:'su hijo(a)'},
+    'Parent':         {en:'your parent',        es:'su padre o madre'},
+    'Sibling':        {en:'your sibling',       es:'su hermano(a)'},
+    'Other family':   {en:'your family member', es:'su familiar'},
+    'Friend':         {en:'your friend',        es:'su amigo(a)'}
+  };
+  return map[a.coRelation] || {en:'your co-borrower', es:'su co-prestatario'};
+}
+
+/* Who can apply with them — same list on both screens that ask it. */
+const CO_RELATIONS = [
+  {v:'Spouse/Partner', lb:{en:'My spouse / partner',   es:'Mi esposo(a) / pareja'}},
+  {v:'Son/Daughter',   lb:{en:'My son or daughter',    es:'Mi hijo(a)'}},
+  {v:'Parent',         lb:{en:'My parent',             es:'Mi padre o madre'}},
+  {v:'Sibling',        lb:{en:'My sibling',            es:'Mi hermano(a)'}},
+  {v:'Other family',   lb:{en:'Other family',          es:'Otro familiar'}},
+  {v:'Friend',         lb:{en:'A friend',              es:'Un amigo(a)'}}
+];
+
+/* Income tip: a buyer applying alone under CONFIG.QUALIFY.minIncome a month.
+   Only looks at their own job income (known before the tip), so the screen never
+   appears or disappears behind them while they move forward. */
+function lowIncShown(a){
+  var inc = +a.income||0;
+  return isBuy(a) && inc>0 && inc<CONFIG.QUALIFY.minIncome && (a.hasCoBorrower!=='Yes' || !!a.coFromNudge);
+}
+function otherInc(a){ return (lowIncShown(a) && a.lowIncAction==='Other income') ? (+a.otherIncome||0) : 0; }
+
+const STEPS = [
+  /* -------- 1) language -------- */
+  { id:'language', type:'single', key:'language', when:a=>!langKnown(),
+    title:'Choose your language \u00b7 Elija su idioma',
+    options:[{v:'English'},{v:'Espa\u00f1ol'}]},
+
+  /* -------- 2) goal — the one non-Kat tap, kept so refinance links still work -------- */
+  { id:'goal', type:'single', key:'goal',
+    badge:true,
+    title:{en:"What's your goal?", es:'\u00bfCu\u00e1l es su meta?'},
+    options:[
+      {v:'Buy a home',    lb:{en:'Buy a home',    es:'Comprar una casa'},   icon:IC.house},
+      {v:'Refinance',     lb:{en:'Refinance',     es:'Refinanciar'},        icon:IC.percent},
+      {v:'Use my equity', lb:{en:'Use my equity', es:'Usar mi plusval\u00eda'}, icon:IC.coins}
+    ]},
+
+  /* -------- 3) contact info FIRST — like Kat starts every call -------- */
+  { id:'name', type:'group',
+    title:{en:"What's your full legal name?", es:'\u00bfCu\u00e1l es su nombre legal completo?'},
+    hint:{en:'Exactly like it appears on your ID.', es:'Tal como aparece en su identificaci\u00f3n.'},
+    fields:[
+      {key:'first', label:{en:'First name',es:'Nombre'},   ph:{en:'e.g. Jennifer',es:'ej. Roberto'},
+       err:{en:'Please enter your first name.', es:'Por favor ingrese su nombre.'}},
+      {key:'middle', optional:true, label:{en:'Middle name (optional)',es:'Segundo nombre (opcional)'}, ph:{en:'e.g. Ann',es:'ej. Alexander'},
+       err:{en:'', es:''}},
+      {key:'last',  label:{en:'Last name(s)',es:'Apellido(s)'},  ph:{en:'e.g. Smith',es:'ej. Monterrosa Rosales'},
+       err:{en:'Please enter your last name.', es:'Por favor ingrese su apellido.'}}
+    ]},
+
+  { id:'phone', type:'phone', key:'phone',
+    title:{en:"What's the best phone number for you?", es:'\u00bfCu\u00e1l es el mejor n\u00famero para llamarle?'},
+    label:{en:'Phone number', es:'N\u00famero de tel\u00e9fono'}, ph:'(555) 555-5555',
+    err:{en:'Please enter your phone number.', es:'Por favor ingrese su n\u00famero de tel\u00e9fono.'}},
+
+  { id:'email', type:'email', key:'email',
+    title:{en:'And your email?', es:'\u00bfY su correo electr\u00f3nico?'},
+    label:{en:'Email address', es:'Correo electr\u00f3nico'}, ph:'example@email.com',
+    err:{en:'Please enter your email address.', es:'Por favor ingrese su correo electr\u00f3nico.'}},
+
+  /* -------- 4) status (date of birth and SSN are asked at the end) -------- */
+  { id:'status', type:'single', key:'status',
+    title:{en:'Are you a citizen, a resident, or do you have a work permit?',
+           es:'\u00bfEs ciudadano, residente, o tiene permiso de trabajo?'},
+    options:[
+      {v:'Social Security Number (SSN)',   lb:{en:'U.S. citizen (SSN)',              es:'Ciudadano (SSN)'}},
+      {v:'Permanent Resident / Green Card',lb:{en:'Permanent resident / Green Card', es:'Residente permanente / Green Card'}},
+      {v:'Work Permit (EAD)',              lb:{en:'Work permit (EAD)',               es:'Permiso de trabajo (EAD)'}},
+      {v:'ITIN (Tax ID number)',           lb:{en:'ITIN (Tax ID number)',            es:'ITIN (N\u00famero de identificaci\u00f3n fiscal)'}}
+    ],
+    notes:{
+      'ITIN (Tax ID number)':{
+        en:'Great news \u2014 we help ITIN buyers qualify every day. No SSN needed.',
+        es:'\u00a1Excelente noticia! Ayudamos a compradores con ITIN todos los d\u00edas. No se necesita SSN.'},
+      'Work Permit (EAD)':{
+        en:'Work-permit holders qualify for great loan programs \u2014 you\u2019re in the right place.',
+        es:'Las personas con permiso de trabajo califican para excelentes programas \u2014 est\u00e1 en el lugar correcto.'}
+    }},
+
+  { id:'permitValid', type:'single', key:'permitValid', when:a=>a.status==='Work Permit (EAD)',
+    title:{en:'Is your work permit current?', es:'\u00bfSu permiso de trabajo est\u00e1 vigente?'},
+    options:[
+      {v:'Yes, current',   lb:{en:'Yes, it\u2019s current', es:'S\u00ed, est\u00e1 vigente'}},
+      {v:'Being renewed',  lb:{en:'It\u2019s being renewed', es:'Est\u00e1 en renovaci\u00f3n'}},
+      {v:'Expired',        lb:{en:'It expired',          es:'Ya se venci\u00f3'}}
+    ],
+    notes:{
+      'Being renewed':{en:'That\u2019s okay \u2014 renewals are normal. Keep your receipt notice handy.',
+                       es:'Est\u00e1 bien \u2014 las renovaciones son normales. Tenga a la mano su recibo de renovaci\u00f3n.'},
+      'Expired':{en:'No problem \u2014 we can still plan ahead together while you renew.',
+                 es:'No hay problema \u2014 podemos planear juntos mientras lo renueva.'}
+    }},
+
+  /* -------- 5) applying together? (Kat asks before going deeper) -------- */
+  { id:'hasCoB', type:'single', key:'hasCoBorrower',
+    title:{en:'Will anyone in your family apply with you?', es:'\u00bfAlguien de su familia va a aplicar con usted?'},
+    hint:{en:'Your spouse, son or daughter, or a parent \u2014 their income counts too.',
+          es:'Su esposo(a), hijo(a), padre o madre \u2014 su ingreso tambi\u00e9n cuenta.'},
+    info:{ icon:IC.bulb,
+      title:{en:'Did you know?', es:'\u00bfSab\u00eda que\u2026?'},
+      body:{en:'Many families qualify for their home by adding a son or daughter to the application. Their income adds to yours, and with FHA loans they don\u2019t have to live in the home to help.',
+            es:'Muchas familias califican para su casa agregando a un hijo o hija a la solicitud. Su ingreso se suma al suyo, y con pr\u00e9stamos FHA no tienen que vivir en la casa para ayudar.'}},
+    options:[{v:'Yes',lb:{en:'Yes, add them',es:'S\u00ed, agregar'}},{v:'No',lb:{en:'No, just me',es:'No, solo yo'}}],
+    onNext:function(a){ if(a.hasCoBorrower==='Yes') a.coFromNudge=false; }},
+
+  { id:'coRelation', type:'single', key:'coRelation', when:a=>a.hasCoBorrower==='Yes'&&!a.coFromNudge,
+    title:{en:'Who will apply with you?', es:'\u00bfQui\u00e9n va a aplicar con usted?'},
+    options:CO_RELATIONS},
+
+  { id:'marital', type:'single', key:'marital', when:a=>a.hasCoBorrower==='Yes'&&!a.coFromNudge&&a.coRelation==='Spouse/Partner',
+    title:{en:'Are you legally married?', es:'\u00bfEst\u00e1n legalmente casados?'},
+    options:[{v:'Yes',lb:{en:'Yes',es:'S\u00ed'}},{v:'No',lb:{en:'No',es:'No'}}]},
+
+  /* -------- 6) where you live (address → time there → rent) -------- */
+  { id:'address', type:'address',
+    title:{en:'What\u2019s your current address?', es:'\u00bfCu\u00e1l es su direcci\u00f3n actual?'},
+    button:'confirm'},
+
+  { id:'addrYears', type:'single', key:'addrYears',
+    title:{en:'How long have you lived there?', es:'\u00bfCu\u00e1nto tiempo tiene viviendo ah\u00ed?'},
+    options:[
+      {v:'Less than 2 years', lb:{en:'Less than 2 years', es:'Menos de 2 a\u00f1os'}},
+      {v:'2-5 years',         lb:{en:'2-5 years',         es:'2-5 a\u00f1os'}},
+      {v:'5+ years',          lb:{en:'5+ years',          es:'M\u00e1s de 5 a\u00f1os'}}
+    ]},
+
+  { id:'prevAddress', type:'group', when:a=>a.addrYears==='Less than 2 years',
+    title:{en:'What was your address before that?', es:'\u00bfCu\u00e1l era su direcci\u00f3n anterior?'},
+    hint:{en:'Street and city is enough \u2014 lenders like to see 2 years of history.',
+          es:'Calle y ciudad es suficiente \u2014 el prestamista quiere ver 2 a\u00f1os de historial.'},
+    fields:[
+      {key:'prevAddress', label:{en:'Previous address',es:'Direcci\u00f3n anterior'},
+       ph:{en:'e.g. 4802 Main St, Columbus OH',es:'ej. 4802 Main St, Columbus OH'},
+       err:{en:'Please enter your previous address.', es:'Por favor ingrese su direcci\u00f3n anterior.'}}
+    ]},
+
+  { id:'ownRent', type:'single', key:'ownRent',
+    title:{en:'Do you rent or own where you live?', es:'\u00bfRenta o es due\u00f1o donde vive?'},
+    options:[
+      {v:'Renting', lb:{en:'I rent', es:'Rento'}},
+      {v:'Own',     lb:{en:'I own it', es:'Soy due\u00f1o(a)'}},
+      {v:'Living with family', lb:{en:'Living with family', es:'Vivo con familia'}}
+    ]},
+
+  { id:'rentAmt', type:'currency', key:'rentAmt', when:a=>a.ownRent==='Renting',
+    title:{en:'How much do you pay in rent each month?', es:'\u00bfCu\u00e1nto paga de renta al mes?'},
+    label:{en:'Monthly rent', es:'Renta mensual'}, ph:'e.g. 1,200',
+    err:{en:'Please enter your monthly rent.', es:'Por favor ingrese su renta mensual.'}},
+
+  /* -------- 7) your work (employer → start year → pay, Kat's math) -------- */
+  { id:'work', type:'single', key:'work',
+    title:{en:'Are you working right now?', es:'\u00bfEst\u00e1 trabajando actualmente?'},
+    options:[
+      {v:'Employed',      lb:{en:'Yes, I have a job',     es:'S\u00ed, tengo trabajo'},          icon:IC.brief},
+      {v:'Self-employed', lb:{en:'I work for myself',     es:'Trabajo por mi cuenta'},        icon:IC.person},
+      {v:'Retired',       lb:{en:'I\u2019m retired',      es:'Estoy jubilado(a)'},            icon:IC.chair},
+      {v:'Not employed',  lb:{en:'Not working right now', es:'No estoy trabajando'},          icon:IC.clip}
+    ]},
+
+  { id:'employerW2', type:'group', when:a=>a.work==='Employed',
+    title:{en:'Where do you work?', es:'\u00bfD\u00f3nde trabaja?'},
+    fields:[
+      {key:'employer', label:{en:'Company name',es:'Nombre de la empresa'}, ph:{en:'e.g. MultiCare',es:'ej. MultiCare'},
+       err:{en:'Please enter your employer\u2019s name.', es:'Por favor ingrese el nombre de su empleador.'}},
+      {key:'jobTitle', label:{en:'What do you do there?',es:'\u00bfQu\u00e9 hace ah\u00ed?'}, ph:{en:'e.g. Site supervisor',es:'ej. Cocinero'},
+       err:{en:'Please enter your job title.', es:'Por favor ingrese su puesto.'}},
+      {key:'employerCity', label:{en:'City where you work',es:'Ciudad donde trabaja'}, ph:{en:'e.g. Tacoma',es:'ej. Tacoma'},
+       err:{en:'Please enter the city where you work.', es:'Por favor ingrese la ciudad donde trabaja.'}}
+    ]},
+
+  { id:'employerSE', type:'group', when:a=>a.work==='Self-employed',
+    title:{en:'Tell us about your business', es:'Cu\u00e9ntenos sobre su negocio'},
+    fields:[
+      {key:'businessName', label:{en:'Business name',es:'Nombre del negocio'}, ph:{en:'e.g. Lopez Remodeling LLC',es:'ej. Lopez Remodeling LLC'},
+       err:{en:'Please enter your business name.', es:'Por favor ingrese el nombre de su negocio.'}},
+      {key:'businessType', label:{en:'What you do',es:'A qu\u00e9 se dedica'}, ph:{en:'e.g. General contractor',es:'ej. Contratista general'},
+       err:{en:'Please tell us what you do.', es:'Por favor d\u00edganos a qu\u00e9 se dedica.'}}
+    ]},
+
+  { id:'startYear', type:'yearsel', key:'startYear', when:a=>a.work==='Employed',
+    title:{en:'What year did you start working there?', es:'\u00bfEn qu\u00e9 a\u00f1o comenz\u00f3 a trabajar ah\u00ed?'},
+    hint:{en:'Your best guess is fine \u2014 the year is all we need.',
+          es:'Un estimado est\u00e1 bien \u2014 solo necesitamos el a\u00f1o.'}},
+
+  { id:'prevEmployer', type:'group', when:a=>{
+      if(a.work!=='Employed'||!a.startYear||a.startYear==='Before 1985') return false;
+      return (+a.startYear) >= (new Date().getFullYear()-1);
+    },
+    title:{en:'Where did you work before this job?', es:'\u00bfD\u00f3nde trabajaba antes de este trabajo?'},
+    hint:{en:'Lenders like to see 2 years of work history. If you had time off (injury, maternity, between jobs), that\u2019s normal \u2014 just mention it.',
+          es:'El prestamista quiere ver 2 a\u00f1os de historial de trabajo. Si tuvo tiempo sin trabajar (lesi\u00f3n, maternidad, entre trabajos), es normal \u2014 solo menci\u00f3nelo.'},
+    fields:[
+      {key:'prevEmployer', label:{en:'Previous job and about how long',es:'Trabajo anterior y cu\u00e1nto tiempo'},
+       ph:{en:'e.g. MultiCare \u2014 10 months',es:'ej. MultiCare \u2014 10 meses'},
+       err:{en:'Please tell us where you worked before \u2014 or write "time off".', es:'Por favor d\u00edganos d\u00f3nde trabajaba antes \u2014 o escriba "sin trabajar".'}}
+    ]},
+
+  { id:'tenure', type:'single', key:'tenure', when:a=>a.work==='Self-employed',
+    title:{en:'How long have you had your business?',
+           es:'\u00bfCu\u00e1nto tiempo tiene su negocio?'},
+    options:[
+      {v:'Less than 1 year', lb:{en:'Less than 1 year', es:'Menos de 1 a\u00f1o'}},
+      {v:'1-2 years',        lb:{en:'1-2 years',        es:'1-2 a\u00f1os'}},
+      {v:'2-5 years',        lb:{en:'2-5 years',        es:'2-5 a\u00f1os'}},
+      {v:'5+ years',         lb:{en:'5+ years',         es:'5+ a\u00f1os'}}
+    ]},
+
+  { id:'payType', type:'single', key:'payType', when:a=>a.work==='Employed',
+    title:{en:'How do you get paid?', es:'\u00bfC\u00f3mo le pagan?'},
+    options:[
+      {v:'By the hour', lb:{en:'By the hour', es:'Por hora'}},
+      {v:'Salary',      lb:{en:'A salary',    es:'Salario fijo'}},
+      {v:'Cash',        lb:{en:'Cash',        es:'En efectivo'}}
+    ]},
+
+  { id:'payRate', type:'currency', key:'payRate', decimal:true, when:a=>a.work==='Employed'&&a.payType==='By the hour',
+    title:{en:'How much do you make per hour?', es:'\u00bfCu\u00e1nto le pagan por hora?'},
+    label:{en:'Pay per hour', es:'Pago por hora'}, ph:'e.g. 17.50',
+    err:{en:'Please enter your pay per hour.', es:'Por favor ingrese su pago por hora.'}},
+
+  { id:'hoursWeek', type:'currency', key:'hoursWeek', noDollar:true, when:a=>a.work==='Employed'&&a.payType==='By the hour',
+    title:{en:'How many hours do you work in a week?', es:'\u00bfCu\u00e1ntas horas trabaja por semana?'},
+    hint:{en:'Most full-time jobs are about 40.', es:'La mayor\u00eda de trabajos de tiempo completo son como 40.'},
+    label:{en:'Hours per week', es:'Horas por semana'}, ph:'e.g. 40',
+    err:{en:'Please enter your hours per week.', es:'Por favor ingrese sus horas por semana.'},
+    helper:function(a){
+      var r=parseFloat(a.payRate)||0, h=+a.hoursWeek||0;
+      if(r>0&&h>0) return ui('perMonthApprox')(money(Math.round(r*h*52/12)));
+      return '';
+    },
+    validate:function(a){
+      var h=+a.hoursWeek||0;
+      if(!(h>0&&h<=100)) return {en:'Please enter your hours per week (1-100).', es:'Por favor ingrese sus horas por semana (1-100).'};
+      return true;
+    },
+    onNext:function(a){ a.income = String(Math.round((parseFloat(a.payRate)||0)*(+a.hoursWeek||0)*52/12)); a.incomeComputed=true; }},
+
+  { id:'salaryAmt', type:'currency', key:'salaryAmt', when:a=>a.work==='Employed'&&a.payType==='Salary',
+    title:{en:'How much is your salary?', es:'\u00bfDe cu\u00e1nto es su salario?'},
+    label:{en:'Salary amount', es:'Monto del salario'}, ph:'e.g. 55,000',
+    err:{en:'Please enter your salary.', es:'Por favor ingrese su salario.'}},
+
+  { id:'salaryPer', type:'single', key:'salaryPer', when:a=>a.work==='Employed'&&a.payType==='Salary',
+    title:{en:'Is that per year or per month?', es:'\u00bfEso es al a\u00f1o o al mes?'},
+    options:[
+      {v:'Per year',  lb:{en:'Per year',  es:'Al a\u00f1o'}},
+      {v:'Per month', lb:{en:'Per month', es:'Al mes'}}
+    ],
+    onNext:function(a){
+      var v=+a.salaryAmt||0;
+      a.income = String(a.salaryPer==='Per year' ? Math.round(v/12) : v);
+      a.incomeComputed=true;
+    }},
+
+  { id:'income', type:'currency', key:'income',
+    when:a=>!(a.work==='Employed'&&(a.payType==='By the hour'||a.payType==='Salary')),
+    title:{en:"About how much do you make each month?", es:'\u00bfComo cu\u00e1nto gana al mes, m\u00e1s o menos?'},
+    hint:{en:'Before taxes \u2014 your best guess is fine. Count everything: side work, Social Security, disability, pension, or child support.',
+          es:'Antes de impuestos \u2014 un estimado est\u00e1 bien. Cuente todo: trabajos extra, Seguro Social, discapacidad, pensi\u00f3n o manutenci\u00f3n de hijos.'},
+    label:{en:'Monthly income', es:'Ingreso mensual'}, ph:'e.g. 3,200',
+    err:{en:'Please enter about how much you make each month.', es:'Por favor ingrese como cu\u00e1nto gana al mes.'},
+    helper:function(a){
+      var v=+a.income||0;
+      return v>0 ? ui('perYear')(money(v*12)) : '';
+    }},
+
+  /* -------- 7b) monthly debts \u2014 lenders look at debts as much as income -------- */
+  { id:'debts', type:'currency', key:'debts', allowZero:true,
+    title:{en:'How much do you pay each month in debts?', es:'\u00bfCu\u00e1nto paga al mes en deudas?'},
+    hint:{en:'Car payments, credit cards (the minimum payment), and personal or student loans. Don\u2019t count rent. No debts? Type 0.',
+          es:'Pagos de carro, tarjetas de cr\u00e9dito (el pago m\u00ednimo) y pr\u00e9stamos personales o de estudiante. No cuente la renta. \u00bfNo tiene deudas? Escriba 0.'},
+    label:{en:'Monthly debt payments', es:'Pagos de deudas al mes'}, ph:'e.g. 450',
+    err:{en:'Please enter your monthly debt payments \u2014 or 0 if you have none.',
+         es:'Por favor escriba lo que paga al mes en deudas \u2014 o 0 si no tiene.'}},
+
+  /* -------- 7c) income tip: applying alone under CONFIG.QUALIFY.minIncome -------- */
+  { id:'lowInc', type:'single', key:'lowIncAction', when:lowIncShown,
+    title:{en:'You\u2019re closer than you think!', es:'\u00a1Est\u00e1 m\u00e1s cerca de lo que cree!'},
+    hint:{en:'With a little more income, many families qualify. Adding a son, daughter, or spouse is the most common way to do it.',
+          es:'Con un poco m\u00e1s de ingreso, muchas familias logran calificar. Agregar a un hijo, hija o esposo(a) es la forma m\u00e1s com\u00fan de hacerlo.'},
+    info:{ icon:IC.house,
+      title:{en:'Family can help', es:'Su familia puede ayudar'},
+      body:{en:'With FHA loans, a son, daughter, or parent can be on the loan even if they don\u2019t live in the home.',
+            es:'Con pr\u00e9stamos FHA, un hijo(a), padre o madre puede estar en el pr\u00e9stamo aunque no viva en la casa.'}},
+    options:[
+      {v:'Add family member', lb:{en:'Add a family member',  es:'Agregar a un familiar'}, icon:IC.person},
+      {v:'Other income',      lb:{en:'I have other income',  es:'Tengo otros ingresos'},  icon:IC.coins},
+      {v:'Continue alone',    lb:{en:'Continue on my own',   es:'Continuar solo(a)'},     icon:IC.check}
+    ],
+    notes:{
+      'Add family member':{en:'Perfect \u2014 we just need a few details about them.',
+                           es:'Perfecto \u2014 solo necesitamos unos datos de su familiar.'},
+      'Continue alone':{en:'That\u2019s okay \u2014 send your application and our team will reach out with a plan.',
+                        es:'Est\u00e1 bien \u2014 env\u00ede su solicitud y nuestro equipo le contactar\u00e1 con un plan.'}
+    },
+    onNext:function(a){
+      if(a.lowIncAction==='Add family member'){ a.hasCoBorrower='Yes'; a.coFromNudge=true; }
+      else if(a.coFromNudge){ a.hasCoBorrower='No'; a.coFromNudge=false; }   // changed their mind
+    }},
+
+  { id:'otherIncome', type:'currency', key:'otherIncome', when:a=>lowIncShown(a)&&a.lowIncAction==='Other income',
+    title:{en:'How much other income do you get each month?', es:'\u00bfCu\u00e1nto recibe al mes de otros ingresos?'},
+    hint:{en:'A second job, side work, Social Security, disability, pension, or child support. Your best guess is fine.',
+          es:'Un segundo trabajo, trabajos extra, Seguro Social, discapacidad, pensi\u00f3n o manutenci\u00f3n de hijos. Un estimado est\u00e1 bien.'},
+    label:{en:'Other monthly income', es:'Otros ingresos al mes'}, ph:'e.g. 800',
+    err:{en:'Please enter about how much \u2014 your best guess is fine.', es:'Por favor ingrese como cu\u00e1nto \u2014 un estimado est\u00e1 bien.'},
+    helper:function(a){
+      var v=+a.otherIncome||0, b=+a.income||0;
+      return v>0 ? ui('withOther')(money(b+v)) : '';
+    }},
+
+  { id:'otherIncomeSrc', type:'single', key:'otherIncomeSrc', when:a=>lowIncShown(a)&&a.lowIncAction==='Other income',
+    title:{en:'Where does that income come from?', es:'\u00bfDe d\u00f3nde viene ese ingreso?'},
+    options:[
+      {v:'Second job or side work',   lb:{en:'A second job or side work',     es:'Un segundo trabajo o trabajos extra'}},
+      {v:'Social Security / disability', lb:{en:'Social Security or disability', es:'Seguro Social o discapacidad'}},
+      {v:'Pension / retirement',      lb:{en:'Pension or retirement',         es:'Pensi\u00f3n o jubilaci\u00f3n'}},
+      {v:'Child support / alimony',   lb:{en:'Child support or alimony',      es:'Manutenci\u00f3n de hijos o pensi\u00f3n alimenticia'}},
+      {v:'Other',                     lb:{en:'Something else',                es:'Otra cosa'}}
+    ]},
+
+  { id:'coRelationLate', type:'single', key:'coRelation', when:a=>a.hasCoBorrower==='Yes'&&!!a.coFromNudge,
+    title:{en:'Who will you add?', es:'\u00bfA qui\u00e9n va a agregar?'},
+    options:CO_RELATIONS},
+
+  { id:'maritalLate', type:'single', key:'marital', when:a=>a.hasCoBorrower==='Yes'&&!!a.coFromNudge&&a.coRelation==='Spouse/Partner',
+    title:{en:'Are you legally married?', es:'\u00bfEst\u00e1n legalmente casados?'},
+    options:[{v:'Yes',lb:{en:'Yes',es:'S\u00ed'}},{v:'No',lb:{en:'No',es:'No'}}]},
+
+  /* -------- 8) "ahora necesito la información de su esposo(a)" — the co-borrower, Kat's exact list -------- */
+  { id:'coName', type:'group', when:a=>a.hasCoBorrower==='Yes',
+    titleFn:function(a){ var r=coRef(a); return {en:'Now let\u2019s add '+r.en+' \u2014 what\u2019s their full name?', es:'Ahora la informaci\u00f3n de '+r.es+' \u2014 \u00bfcu\u00e1l es su nombre completo?'}; },
+    fields:[
+      {key:'coFirst', label:{en:'Their first name',es:'Su nombre'}, ph:{en:'e.g. Ana',es:'ej. Melisa'},
+       err:{en:'Please enter their first name.', es:'Por favor ingrese su nombre.'}},
+      {key:'coLast', label:{en:'Their last name(s)',es:'Su(s) apellido(s)'}, ph:{en:'e.g. Soto',es:'ej. Jimenez Marin'},
+       err:{en:'Please enter their last name.', es:'Por favor ingrese su apellido.'}}
+    ]},
+
+  { id:'coPhone', type:'tel', key:'coPhone', when:a=>a.hasCoBorrower==='Yes',
+    titleFn:function(a){ var r=coRef(a); return {en:'What\u2019s '+r.en+'\u2019s phone number?', es:'\u00bfCu\u00e1l es el n\u00famero de tel\u00e9fono de '+r.es+'?'}; },
+    label:{en:'Their phone number', es:'Su n\u00famero de tel\u00e9fono'}, ph:'(555) 555-5555',
+    err:{en:'Please enter their phone number.', es:'Por favor ingrese su n\u00famero de tel\u00e9fono.'}},
+
+  { id:'coStatus', type:'single', key:'coStatus', when:a=>a.hasCoBorrower==='Yes',
+    titleFn:function(a){ var r=coRef(a); return {en:'Does '+r.en+' have a Social Security number or an ITIN?', es:'\u00bf'+cap(r.es)+' tiene n\u00famero de Seguro Social o ITIN?'}; },
+    options:[
+      {v:'Social Security Number (SSN)',   lb:{en:'Social Security Number (SSN)',   es:'N\u00famero de Seguro Social (SSN)'}},
+      {v:'Work Permit (EAD)',              lb:{en:'Work Permit (EAD)',              es:'Permiso de trabajo (EAD)'}},
+      {v:'Permanent Resident / Green Card',lb:{en:'Permanent Resident / Green Card',es:'Residente permanente / Green Card'}},
+      {v:'ITIN (Tax ID number)',           lb:{en:'ITIN (Tax ID number)',           es:'ITIN (N\u00famero de identificaci\u00f3n fiscal)'}}
+    ],
+    notes:{
+      'ITIN (Tax ID number)':{
+        en:'No problem \u2014 we work with ITIN co-borrowers every day.',
+        es:'No hay problema \u2014 trabajamos con co-prestatarios con ITIN todos los d\u00edas.'}
+    }},
+
+  { id:'coWork', type:'single', key:'coWork', when:a=>a.hasCoBorrower==='Yes',
+    titleFn:function(a){ var r=coRef(a); return {en:'Does '+r.en+' work?', es:'\u00bf'+cap(r.es)+' trabaja?'}; },
+    options:[
+      {v:'Employed',      lb:{en:'Yes, they have a job', es:'S\u00ed, tiene trabajo'}},
+      {v:'Self-employed', lb:{en:'They work for themselves', es:'Trabaja por su cuenta'}},
+      {v:'Retired',       lb:{en:'Retired',              es:'Jubilado(a)'}},
+      {v:'Not employed',  lb:{en:'Not working right now', es:'No est\u00e1 trabajando'}}
+    ]},
+
+  { id:'coEmployer', type:'group', when:a=>a.hasCoBorrower==='Yes'&&a.coWork==='Employed',
+    titleFn:function(a){ var r=coRef(a); return {en:'Where does '+r.en+' work?', es:'\u00bfD\u00f3nde trabaja '+r.es+'?'}; },
+    fields:[
+      {key:'coEmployer', label:{en:'Their employer',es:'Su empleador'}, ph:{en:'e.g. MultiCare',es:'ej. MultiCare'},
+       err:{en:'Please enter their employer\u2019s name.', es:'Por favor ingrese el nombre de su empleador.'}}
+    ]},
+
+  { id:'coStartYear', type:'yearsel', key:'coStartYear', when:a=>a.hasCoBorrower==='Yes'&&a.coWork==='Employed',
+    title:{en:'What year did they start there?', es:'\u00bfEn qu\u00e9 a\u00f1o comenz\u00f3 a trabajar ah\u00ed?'}},
+
+  { id:'coPayType', type:'single', key:'coPayType', when:a=>a.hasCoBorrower==='Yes'&&a.coWork==='Employed',
+    titleFn:function(a){ var r=coRef(a); return {en:'How does '+r.en+' get paid?', es:'\u00bfC\u00f3mo le pagan a '+r.es+'?'}; },
+    options:[
+      {v:'By the hour', lb:{en:'By the hour', es:'Por hora'}},
+      {v:'Salary',      lb:{en:'A salary',    es:'Salario fijo'}},
+      {v:'Cash',        lb:{en:'Cash',        es:'En efectivo'}}
+    ]},
+
+  { id:'coPayRate', type:'currency', key:'coPayRate', decimal:true, when:a=>a.hasCoBorrower==='Yes'&&a.coWork==='Employed'&&a.coPayType==='By the hour',
+    title:{en:'How much do they make per hour?', es:'\u00bfCu\u00e1nto le pagan por hora?'},
+    label:{en:'Their pay per hour', es:'Su pago por hora'}, ph:'e.g. 8.50',
+    err:{en:'Please enter their pay per hour.', es:'Por favor ingrese su pago por hora.'}},
+
+  { id:'coHoursWeek', type:'currency', key:'coHoursWeek', noDollar:true, when:a=>a.hasCoBorrower==='Yes'&&a.coWork==='Employed'&&a.coPayType==='By the hour',
+    title:{en:'How many hours a week do they work?', es:'\u00bfCu\u00e1ntas horas trabaja por semana?'},
+    label:{en:'Their hours per week', es:'Sus horas por semana'}, ph:'e.g. 35',
+    err:{en:'Please enter their hours per week.', es:'Por favor ingrese sus horas por semana.'},
+    helper:function(a){
+      var r=parseFloat(a.coPayRate)||0, h=+a.coHoursWeek||0;
+      if(r>0&&h>0) return ui('perMonthApprox')(money(Math.round(r*h*52/12)));
+      return '';
+    },
+    validate:function(a){
+      var h=+a.coHoursWeek||0;
+      if(!(h>0&&h<=100)) return {en:'Please enter their hours per week (1-100).', es:'Por favor ingrese sus horas por semana (1-100).'};
+      return true;
+    },
+    onNext:function(a){ a.coIncome = String(Math.round((parseFloat(a.coPayRate)||0)*(+a.coHoursWeek||0)*52/12)); }},
+
+  { id:'coSalaryAmt', type:'currency', key:'coSalaryAmt', when:a=>a.hasCoBorrower==='Yes'&&a.coWork==='Employed'&&a.coPayType==='Salary',
+    title:{en:'How much is their salary?', es:'\u00bfDe cu\u00e1nto es su salario?'},
+    label:{en:'Their salary', es:'Su salario'}, ph:'e.g. 48,000',
+    err:{en:'Please enter their salary.', es:'Por favor ingrese su salario.'}},
+
+  { id:'coSalaryPer', type:'single', key:'coSalaryPer', when:a=>a.hasCoBorrower==='Yes'&&a.coWork==='Employed'&&a.coPayType==='Salary',
+    title:{en:'Per year or per month?', es:'\u00bfAl a\u00f1o o al mes?'},
+    options:[
+      {v:'Per year',  lb:{en:'Per year',  es:'Al a\u00f1o'}},
+      {v:'Per month', lb:{en:'Per month', es:'Al mes'}}
+    ],
+    onNext:function(a){
+      var v=+a.coSalaryAmt||0;
+      a.coIncome = String(a.coSalaryPer==='Per year' ? Math.round(v/12) : v);
+    }},
+
+  { id:'coIncome', type:'currency', key:'coIncome',
+    when:a=>a.hasCoBorrower==='Yes'&&!(a.coWork==='Employed'&&(a.coPayType==='By the hour'||a.coPayType==='Salary')),
+    titleFn:function(a){ var r=coRef(a); return {en:'About how much does '+r.en+' make each month?', es:'\u00bfComo cu\u00e1nto gana '+r.es+' al mes?'}; },
+    hint:{en:'Before taxes \u2014 their income adds to yours for qualifying.',
+          es:'Antes de impuestos \u2014 su ingreso se suma al suyo para calificar.'},
+    label:{en:'Co-borrower monthly income', es:'Ingreso mensual del co-prestatario'}, ph:'e.g. 4,000',
+    err:{en:'Please enter their monthly income \u2014 your best guess is fine.',
+         es:'Por favor ingrese su ingreso mensual \u2014 un estimado est\u00e1 bien.'}},
+
+  { id:'coDebts', type:'currency', key:'coDebts', allowZero:true, when:a=>a.hasCoBorrower==='Yes',
+    titleFn:function(a){ var r=coRef(a); return {en:'How much does '+r.en+' pay each month in debts?', es:'\u00bfCu\u00e1nto paga '+r.es+' al mes en deudas?'}; },
+    hint:{en:'Their car payment, credit cards (minimum payment), and loans. No debts? Type 0.',
+          es:'Su pago de carro, tarjetas de cr\u00e9dito (pago m\u00ednimo) y pr\u00e9stamos. \u00bfNo tiene deudas? Escriba 0.'},
+    label:{en:'Their monthly debt payments', es:'Sus pagos de deudas al mes'}, ph:'e.g. 300',
+    err:{en:'Please enter their monthly debt payments \u2014 or 0.',
+         es:'Por favor escriba lo que paga al mes en deudas \u2014 o 0.'},
+    button:'confirm'},
+
+  /* -------- 8) last: date of birth + SSN / ITIN, once they're invested -------- */
+  { id:'dob', type:'dob', key:'dob',
+    title:{en:'When is your birthday?', es:'\u00bfCu\u00e1l es su fecha de nacimiento?'},
+    hint:{en:'Almost done! The lender needs this to check your credit later \u2014 not today.',
+          es:'\u00a1Ya casi termina! El prestamista la necesita despu\u00e9s para revisar su cr\u00e9dito \u2014 no hoy.'}},
+
+  { id:'taxId', type:'taxid', key:'taxId', which:'borrower',
+    titleFn:function(a){ return a.status==='ITIN (Tax ID number)'
+      ? {en:'What is your ITIN number?', es:'\u00bfCu\u00e1l es su n\u00famero de ITIN?'}
+      : {en:'What is your Social Security number?', es:'\u00bfCu\u00e1l es su n\u00famero de Seguro Social?'}; },
+    hint:{en:'Last step! The lender uses it to check your credit when you\u2019re ready \u2014 not today. Sent securely; only Sheila can see it. If you\u2019d rather say it by phone, that\u2019s okay too.',
+          es:'\u00a1\u00daltimo paso! El prestamista lo usa para revisar su cr\u00e9dito cuando usted est\u00e9 listo \u2014 no hoy. Se env\u00eda de forma segura; solo Sheila puede verlo. Si prefiere darlo por tel\u00e9fono, tambi\u00e9n est\u00e1 bien.'}},
+
+  { id:'coDob', type:'dob', key:'coDob', when:a=>a.hasCoBorrower==='Yes',
+    titleFn:function(a){ var r=coRef(a); return {en:'When is '+r.en+'\u2019s birthday?', es:'\u00bfCu\u00e1l es la fecha de nacimiento de '+r.es+'?'}; }},
+
+  { id:'coTaxId', type:'taxid', key:'coTaxId', which:'coborrower', when:a=>a.hasCoBorrower==='Yes',
+    titleFn:function(a){ var r=coRef(a); return a.coStatus==='ITIN (Tax ID number)'
+      ? {en:'What is '+r.en+'\u2019s ITIN number?', es:'\u00bfCu\u00e1l es el n\u00famero de ITIN de '+r.es+'?'}
+      : {en:'What is '+r.en+'\u2019s Social Security number?', es:'\u00bfCu\u00e1l es el n\u00famero de Seguro Social de '+r.es+'?'}; },
+    hint:{en:'Sent securely \u2014 only Sheila can see it. Sharing by phone later is okay too.',
+          es:'Se env\u00eda de forma segura \u2014 solo Sheila puede verlo. Tambi\u00e9n puede darlo por tel\u00e9fono despu\u00e9s.'}}
+
+];
+
+/* ================================================================
+   HELPERS
+   ================================================================ */
+const $ = s => document.querySelector(s);
+const stage = $('#stage'), fill = $('#fill'), pctEl = $('#pct'),
+      progWrap = $('#progWrap'), backBtn = $('#backBtn');
+
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+const digits = s => String(s||'').replace(/\D/g,'');
+const money  = n => '$' + Number(n||0).toLocaleString('en-US');
+const fmtNum = n => Number(n||0).toLocaleString('en-US');
+function fmtPhone(d){
+  d = digits(d).slice(0,10);
+  if(d.length<4) return d;
+  if(d.length<7) return '(' + d.slice(0,3) + ') ' + d.slice(3);
+  return '(' + d.slice(0,3) + ') ' + d.slice(3,6) + '-' + d.slice(6);
+}
+function el(tag, cls, html){
+  const e=document.createElement(tag);
+  if(cls) e.className=cls;
+  if(html!=null) e.innerHTML=html;
+  return e;
+}
+function visibleSteps(){ return STEPS.filter(s=>!s.when || s.when(A)); }
+
+/* ================================================================
+   i18n — UI language follows the applicant's choice on screen 1.
+   Stored answers stay in ENGLISH so the CRM/email data is uniform.
+   ================================================================ */
+function LANG(){ return A.language==='Español' ? 'es' : 'en'; }
+/* the person already chose their language for the whole app (jag-lang.js): don't ask again. The team filling it in with a client (HANDOFF) still asks. */
+/* v1.112.0: the public app opens in Spanish (or the language they picked on the site) with a small English/Español button in the
+   header instead of a whole "Choose your language" screen — 69% of visitors left on that screen. Agents filling it in with a
+   client (HANDOFF) still get the question. */
+function langKnown(){ try{ return !HANDOFF && !!A.language; }catch(e){ return false; } }
+function tx(v){ return (v && typeof v==='object' && (v.en!=null||v.es!=null)) ? (v[LANG()]!=null?v[LANG()]:v.en) : v; }
+function ui(k){ const L=UI[LANG()]; return (k in L) ? L[k] : UI.en[k]; }
+function optLabel(key,val){
+  const st = STEPS.find(s=>s.key===key);
+  const o = st && st.options && st.options.find(o=>o.v===val);
+  return o ? tx(o.lb||o.v) : val;
+}
+function timeGreeting(){ return ui('greet')(new Date().getHours()); }
+
+const UI = {
+en:{
+  next:'Next', confirm:'Confirm & continue',
+  badge3:'Takes about 5 minutes', badgeNC:'No credit check \u2022 No SSN needed', okc:'Filling this out doesn\u2019t check or affect your credit. ITIN and self-employed buyers welcome.', help1:'Rather get help by phone?', headerNC:'No credit check',
+  selectOne:'Please select an option to continue.',
+  statePH:'State',
+  errStreet:'Please enter a valid Address.', errCity:'Please enter your city.',
+  errState:'Please select your state.', errZip:'Please enter a valid 5-digit zip code.',
+  fine1:'For text messages, message and data rates may apply and message frequency varies. Reply STOP to unsubscribe or HELP for help.',
+  fine2:c=>'By providing your contact info and clicking "Confirm &amp; continue" below, you agree to our <a href="'+CONFIG.privacyUrl+'" target="_blank" rel="noopener">Privacy Policy</a> and <a href="'+CONFIG.termsUrl+'" target="_blank" rel="noopener">Terms of Use</a>. You also expressly consent to receive calls and texts about your inquiry — including via automated technology or prerecorded voice — from '+c+' at the number provided, even if it is on a do-not-call list. Agreement to receive such calls or texts is not a condition of purchasing goods or services from us.',
+  smsOK:'Yes, I agree to get text messages from The Sheila Duncan Group (Sheila Duncan) about my application and my home search. Message and data rates may apply; message frequency varies. Reply STOP to cancel or HELP for help.',
+  lolaText:'Sheila will text you about the next steps.',
+  lolaEmail:'Sheila will email you about the next steps.',
+  eho:'Equal Housing Opportunity',
+  footer1:'Submitting this application will <b>never</b> trigger a credit check. Your information is shared only with Sheila Duncan and the licensed lending partners she works with.',
+  footer2:'This application collects preliminary information only and is not a loan approval, commitment to lend, or rate quote.',
+  writeMsg:'Write a message...',
+  greet:h=>h<12?'Good morning':h<17?'Good afternoon':'Good evening',
+  chatPrivacy:u=>'This secure chat wraps up a few final details for your application. Learn more in our <a href="'+u+'" target="_blank" rel="noopener">Privacy Policy</a>.',
+  intro:"You're on the right track, and one step closer to the best options and savings. To finish personalizing your best loan options, we'll just need a few quick details.\n\nHow would you like to proceed?",
+  chipSelf:'Do it myself', chipAllSet:"I'm all set",
+  allSetSend:c=>'No problem — sending your details over to '+c+' now.',
+  preapproval:'Preapproval', taskOf:n=>'Task '+n+' of 4',
+  tBasic:'Basic information', tProp:'Purchase property information', tInc:'Income and assets',
+  qLegal:n=>"Just to make sure we're starting off right, is your legal full name "+n+'?',
+  chipYes:'Yes', chipNo:'No', chipNoType:'No, let me type it',
+  qLegal2:'Got it — what is your legal full name?', phLegal:'Your legal full name',
+  qMail:a=>'Is your mailing address the same as where you live right now — '+a+'?',
+  qMail2:'No problem. What address do you currently live at?', phAddr:'Street, city, state, zip',
+  qOwn:'Do you currently own your home, or are you renting?', chipOwnLb:'Own', chipRentLb:'Renting',
+  qRent:'About how much is your monthly rent?', phRent:'e.g. 1,650',
+  qMarital:'Got it. How would you describe your marital status?',
+  mSingle:'Single', mMarried:'Married', mDiv:'Divorced', mWid:'Widowed',
+  qSpouse:'Will your spouse be joining you on this loan?',
+  qCob:'Will anyone else be joining you on the loan — like a parent, sibling, or partner?',
+  cobYes:"Perfect. A co-borrower's income can raise how much you qualify for — we'll grab their details on our call.",
+  qArea:"What's the city and state or the 5-digit zip code of the property you're interested in?", phArea:'e.g. Tacoma, WA or 98402',
+  qSameProp:'Is the property being financed the same as your mailing address?',
+  qPropAddr:"What's the property address?",
+  qBest:"Last one — when's the best time for our team to reach you?",
+  bMorning:'Morning', bAfternoon:'Afternoon', bEvening:'Evening', bAny:'Anytime',
+  finalSend:c=>"Perfect — that's everything I need for now. I'm sending your application to "+c+' so a loan officer can put together your options.',
+  fail:'Hmm — something went wrong sending your application. Your answers are still here; tap below to try again.',
+  chipRetry:'Try again',
+  allSet:f=>'All set, '+f+'!',
+  sTitle:'Application received',
+  sBody:c=>'Our team at '+c+' will reach out shortly by phone or text to go over your options — keep an eye on your messages.',
+  rGoal:'Goal', rPrice:'Purchase price', rDown:'Down payment', rVal:'Home value', rBal:'Balance', rCash:'Cash out',
+  rInc:'Monthly income', rIncC:'Combined income', rCoB:'Co-borrower', rCredit:'Credit range', rPhone:'Phone', rEmail:'Email',
+  cbInc:'Includes your co-borrower\u2019s income and debts.',
+  restart:'Start a new application',
+  cTitle:'Your estimated buying power', cSub:'Live estimate — adjust anything below and watch it update.',
+  cInc:'Monthly income', cDebt:'Monthly debts', cDown:'Down payment', cRate:'Interest rate',
+  pName:{fha:'FHA',conv:'Conventional',itin:'ITIN Home Loan'},
+  pTag:{fha:'3.5% min down',conv:'As low as 3% down',itin:'As low as 3% down'},
+  cPay:m=>'Est. payment '+m+'/mo incl. taxes &amp; insurance',
+  cZero:'Let\u2019s review this together on our call',
+  cDPA:'Assumes minimum down — down payment assistance may be available.',
+  cLim:'Limited by your down payment — ask us about down payment assistance.',
+  cITIN:r=>'Shown at +'+r+'% — ITIN rates run a bit higher.',
+  cNote:(t,i)=>'Assumes a 30-yr fixed loan, '+t+'% property tax and '+i+'% insurance (Washington estimates). Estimate only — not a preapproval, rate quote, or commitment to lend.',
+  perYear:a=>'\u2248 '+a+' per year',
+  perMonthApprox:a=>'\u2248 '+a+' a month \u2014 we did the math for you',
+  withOther:a=>'\u2248 '+a+' a month in total',
+  doneBodySoon:function(n){ return (n?n+', I':'I')+' have your application. I\u2019ll reach out soon with a plan and your next steps. \u2014 Sheila'; },
+  months:['January','February','March','April','May','June','July','August','September','October','November','December'],
+  dobMonth:'Month', dobDay:'Day', dobYear:'Year',
+  dobErr:'Please pick the month, day, and year.',
+  yearPH:'Pick the year', before1985:'Before 1985',
+  yearErr:'Please pick the year.',
+  taxLabel:'Number', taxErr:'Please enter all 9 digits \u2014 or tap the phone option below.',
+  taxLock:'Sent securely and kept private \u2014 only Sheila can see this.',
+  taxSkip:"I'd rather share it by phone \u2192",
+  sendingTitle:'Sending your application\u2026',
+  sendingHint:'One moment \u2014 do not close this page.',
+  doneTitle:'Application received!',
+  doneBody:function(n){ return (n?n+', I':'I')+' have your application. I\u2019ll review it and reach out within one business day to go over your options and the next steps. \u2014 Sheila'; },
+  doneCall:'See homes for sale',
+  doneBack:'Back to the home you were looking at',
+  doneUpTo:p=>'See homes up to '+p,
+  lkH:'Start looking at homes in your range',lkP:(a,p)=>'Homes'+(a?' in and around '+a:' in the South Sound')+' up to '+p+'. Swipe through them like videos and tap the heart on the ones you like.',lkPx:a=>'Homes'+(a?' in and around '+a:' in the South Sound')+'. Swipe through them like videos and tap the heart on the ones you like.',
+  lkReels:'Watch homes in Reels',lkList:'See them as a list',lkSave:'Tip: homes you save with the heart go to your account, and we let you know if the price drops.',lkVid:'Video',
+  estK:'Your estimate',
+  estP:'Based on the income you shared, you could qualify for a home in this price range.',
+  estItin:'With an ITIN, lenders usually ask for a down payment of about 10% to 20%.',
+  estLow:'We need a few more details to give you a range. Sheila will call you with a plan and the next steps.',
+  estCap:(lim,top)=>'FHA loans in your area go up to '+lim+' (a home of about '+top+' with 3.5% down). For a more expensive home, lenders use a conventional loan, which usually needs a bigger down payment and stronger credit.',
+  estSE:'Because you work for yourself, the lender will use the net income on your tax returns (usually the last 2 years), not your gross income. That can change this number.',
+  estFine:'This is an estimate, not a loan approval or offer. Your credit, debts and down payment can move this number up or down. Sheila will confirm it with you.',
+  ofPrice:p=>'\u2248 '+p+'% of the purchase price',
+  ltv:p=>'Estimated LTV: '+p+'%',
+  downLess:'Your down payment should be less than the purchase price.'
+},
+es:{
+  next:'Siguiente', confirm:'Confirmar y continuar',
+  badge3:'Toma unos 5 minutos', badgeNC:'Sin revisi\u00f3n de cr\u00e9dito \u2022 No se necesita SSN', okc:'Llenar esta solicitud no revisa ni afecta su cr\u00e9dito. Aceptamos ITIN y trabajadores por su cuenta.', help1:'\u00bfPrefiere ayuda por tel\u00e9fono?', headerNC:'Sin revisi\u00f3n de cr\u00e9dito',
+  selectOne:'Por favor seleccione una opci\u00f3n para continuar.',
+  statePH:'Estado',
+  errStreet:'Por favor ingrese una direcci\u00f3n v\u00e1lida.', errCity:'Por favor ingrese su ciudad.',
+  errState:'Por favor seleccione su estado.', errZip:'Por favor ingrese un c\u00f3digo postal de 5 d\u00edgitos.',
+  fine1:'Para mensajes de texto, pueden aplicar tarifas de mensajes y datos, y la frecuencia var\u00eda. Responda STOP para cancelar o HELP para ayuda.',
+  fine2:c=>'Al proporcionar su informaci\u00f3n de contacto y hacer clic en "Confirmar y continuar", usted acepta nuestra <a href="'+CONFIG.privacyUrl+'" target="_blank" rel="noopener">Pol\u00edtica de Privacidad</a> y <a href="'+CONFIG.termsUrl+'" target="_blank" rel="noopener">T\u00e9rminos de Uso</a>. Tambi\u00e9n da su consentimiento expreso para recibir llamadas y mensajes de texto sobre su solicitud — incluso mediante tecnolog\u00eda automatizada o voz pregrabada — de '+c+' al n\u00famero proporcionado, aunque est\u00e9 en una lista de no llamar. Aceptar estas llamadas o mensajes no es condici\u00f3n para comprar bienes o servicios.',
+  smsOK:'S\u00ed, acepto recibir mensajes de texto de The Sheila Duncan Group (Sheila Duncan) sobre mi solicitud y mi b\u00fasqueda de casa. Pueden aplicar tarifas de mensajes y datos; la frecuencia var\u00eda. Responda STOP para cancelar o HELP para ayuda.',
+  lolaText:'Sheila le enviar\u00e1 un mensaje de texto con los siguientes pasos.',
+  lolaEmail:'Sheila le enviar\u00e1 un correo con los siguientes pasos.',
+  eho:'Igualdad de Oportunidades de Vivienda',
+  footer1:'Enviar esta solicitud <b>nunca</b> generar\u00e1 una revisi\u00f3n de cr\u00e9dito. Su informaci\u00f3n solo se comparte con Sheila Duncan y los prestamistas con licencia con los que trabaja.',
+  footer2:'Esta solicitud recopila informaci\u00f3n preliminar solamente y no es una aprobaci\u00f3n de pr\u00e9stamo, compromiso de prestar, ni cotizaci\u00f3n de tasa.',
+  writeMsg:'Escriba un mensaje...',
+  greet:h=>h<12?'Buenos d\u00edas':h<19?'Buenas tardes':'Buenas noches',
+  chatPrivacy:u=>'Este chat seguro completa unos \u00faltimos detalles de su solicitud. Conozca m\u00e1s en nuestra <a href="'+u+'" target="_blank" rel="noopener">Pol\u00edtica de Privacidad</a>.',
+  intro:'Va por muy buen camino, a un paso de las mejores opciones y ahorros. Para terminar de personalizar sus opciones de pr\u00e9stamo, solo necesitamos unos detalles r\u00e1pidos.\n\n\u00bfC\u00f3mo le gustar\u00eda continuar?',
+  chipSelf:'Contestar aqu\u00ed mismo', chipAllSet:'As\u00ed estoy bien',
+  allSetSend:c=>'Perfecto — enviando su informaci\u00f3n a '+c+' ahora mismo.',
+  preapproval:'Preaprobaci\u00f3n', taskOf:n=>'Tarea '+n+' de 4',
+  tBasic:'Informaci\u00f3n b\u00e1sica', tProp:'Informaci\u00f3n de la propiedad', tInc:'Ingresos y bienes',
+  qLegal:n=>'Solo para empezar bien, \u00bfsu nombre legal completo es '+n+'?',
+  chipYes:'S\u00ed', chipNo:'No', chipNoType:'No, d\u00e9jeme escribirlo',
+  qLegal2:'Entendido — \u00bfcu\u00e1l es su nombre legal completo?', phLegal:'Su nombre legal completo',
+  qMail:a=>'\u00bfSu direcci\u00f3n postal es la misma donde vive ahora — '+a+'?',
+  qMail2:'No hay problema. \u00bfEn qu\u00e9 direcci\u00f3n vive actualmente?', phAddr:'Calle, ciudad, estado, c\u00f3digo postal',
+  qOwn:'\u00bfActualmente es due\u00f1o de su casa o est\u00e1 rentando?', chipOwnLb:'Soy due\u00f1o', chipRentLb:'Rento',
+  qRent:'\u00bfAproximadamente cu\u00e1nto paga de renta al mes?', phRent:'ej. 1,650',
+  qMarital:'Entendido. \u00bfCu\u00e1l es su estado civil?',
+  mSingle:'Soltero(a)', mMarried:'Casado(a)', mDiv:'Divorciado(a)', mWid:'Viudo(a)',
+  qSpouse:'\u00bfSu c\u00f3nyuge estar\u00e1 en el pr\u00e9stamo con usted?',
+  qCob:'\u00bfAlguien m\u00e1s estar\u00e1 en el pr\u00e9stamo con usted — como un padre, hermano o pareja?',
+  cobYes:'Perfecto. El ingreso de un co-prestatario puede aumentar cu\u00e1nto califica — tomaremos sus datos en la llamada.',
+  qArea:'\u00bfCu\u00e1l es la ciudad y estado o el c\u00f3digo postal de 5 d\u00edgitos de la propiedad que le interesa?', phArea:'ej. Tacoma, WA o 98402',
+  qSameProp:'\u00bfLa propiedad a financiar es la misma que su direcci\u00f3n postal?',
+  qPropAddr:'\u00bfCu\u00e1l es la direcci\u00f3n de la propiedad?',
+  qBest:'\u00daltima pregunta — \u00bfcu\u00e1l es el mejor horario para que nuestro equipo le llame?',
+  bMorning:'En la ma\u00f1ana', bAfternoon:'En la tarde', bEvening:'En la noche', bAny:'A cualquier hora',
+  finalSend:c=>'Perfecto — eso es todo por ahora. Estoy enviando su solicitud a '+c+' para que un oficial de pr\u00e9stamos prepare sus opciones.',
+  fail:'Mmm — algo sali\u00f3 mal al enviar su solicitud. Sus respuestas siguen aqu\u00ed; toque abajo para intentar de nuevo.',
+  chipRetry:'Intentar de nuevo',
+  allSet:f=>'\u00a1Listo, '+f+'!',
+  sTitle:'Solicitud recibida',
+  sBody:c=>'Nuestro equipo de '+c+' le contactar\u00e1 pronto por llamada o mensaje de texto para revisar sus opciones — est\u00e9 pendiente de sus mensajes.',
+  rGoal:'Meta', rPrice:'Precio de compra', rDown:'Enganche', rVal:'Valor de la casa', rBal:'Saldo', rCash:'Efectivo',
+  rInc:'Ingreso mensual', rIncC:'Ingreso combinado', rCoB:'Co-prestatario', rCredit:'Rango de cr\u00e9dito', rPhone:'Tel\u00e9fono', rEmail:'Correo',
+  cbInc:'Incluye el ingreso y las deudas de su co-prestatario.',
+  restart:'Comenzar una nueva solicitud',
+  cTitle:'Su poder de compra estimado', cSub:'Estimado en vivo — ajuste lo que quiera y vea c\u00f3mo cambia.',
+  cInc:'Ingreso mensual', cDebt:'Deudas mensuales', cDown:'Enganche', cRate:'Tasa de inter\u00e9s',
+  pName:{fha:'FHA',conv:'Convencional',itin:'Pr\u00e9stamo ITIN'},
+  pTag:{fha:'Enganche m\u00edn. 3.5%',conv:'Enganche desde 3%',itin:'Enganche desde 3%'},
+  cPay:m=>'Pago est. '+m+'/mes incl. impuestos y seguro',
+  cZero:'Revisemos esto juntos en la llamada',
+  cDPA:'Asume el enganche m\u00ednimo — puede haber asistencia para el enganche.',
+  cLim:'Limitado por su enganche — preg\u00fantenos sobre asistencia para el enganche.',
+  cITIN:r=>'Mostrado con +'+r+'% — las tasas ITIN suelen ser un poco m\u00e1s altas.',
+  cNote:(t,i)=>'Asume pr\u00e9stamo fijo a 30 a\u00f1os, '+t+'% de impuesto predial y '+i+'% de seguro (estimados de Washington). Solo un estimado — no es una preaprobaci\u00f3n, cotizaci\u00f3n de tasa, ni compromiso de prestar.',
+  perYear:a=>'\u2248 '+a+' al a\u00f1o',
+  perMonthApprox:a=>'\u2248 '+a+' al mes \u2014 nosotros hicimos la cuenta por usted',
+  withOther:a=>'\u2248 '+a+' al mes en total',
+  doneBodySoon:function(n){ return (n?n+', ya':'Ya')+' tengo su solicitud. Le contacto pronto con un plan y sus siguientes pasos. \u2014 Sheila'; },
+  months:['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
+  dobMonth:'Mes', dobDay:'D\u00eda', dobYear:'A\u00f1o',
+  dobErr:'Por favor elija el mes, el d\u00eda y el a\u00f1o.',
+  yearPH:'Elija el a\u00f1o', before1985:'Antes de 1985',
+  yearErr:'Por favor elija el a\u00f1o.',
+  taxLabel:'N\u00famero', taxErr:'Por favor ingrese los 9 d\u00edgitos \u2014 o toque la opci\u00f3n de tel\u00e9fono abajo.',
+  taxLock:'Se env\u00eda de forma segura y privada \u2014 solo Sheila puede verlo.',
+  taxSkip:'Prefiero darlo por tel\u00e9fono \u2192',
+  sendingTitle:'Enviando su solicitud\u2026',
+  sendingHint:'Un momento \u2014 no cierre esta p\u00e1gina.',
+  doneTitle:'\u00a1Solicitud recibida!',
+  doneBody:function(n){ return (n?n+', ya':'Ya')+' tengo su solicitud. La voy a revisar y le contacto en un d\u00eda h\u00e1bil para ver sus opciones y los siguientes pasos. \u2014 Sheila'; },
+  doneCall:'Ver casas en venta',
+  doneBack:'Volver a la casa que estaba viendo',
+  doneUpTo:p=>'Ver casas hasta '+p,
+  lkH:'Empiece a ver casas en su rango',lkP:(a,p)=>'Casas'+(a?' en '+a+' y alrededores':' en el sur de Puget Sound')+' de hasta '+p+'. Véalas como videos y toque el corazón en las que le gusten.',lkPx:a=>'Casas'+(a?' en '+a+' y alrededores':' en el sur de Puget Sound')+'. Véalas como videos y toque el corazón en las que le gusten.',
+  lkReels:'Ver casas en Reels',lkList:'Verlas en lista',lkSave:'Tip: las casas que marque con el corazón se guardan en su cuenta y le avisamos si bajan de precio.',lkVid:'Video',
+  estK:'Su estimado',
+  estP:'Con base en el ingreso que nos comparti\u00f3, podr\u00eda calificar para una casa en este rango de precio.',
+  estItin:'Con ITIN, los prestamistas normalmente piden un enganche de 10% a 20%.',
+  estLow:'Necesitamos unos detalles m\u00e1s para darle un rango. Sheila le llamar\u00e1 con un plan y los siguientes pasos.',
+  estCap:(lim,top)=>'Los pr\u00e9stamos FHA en su \u00e1rea llegan hasta '+lim+' (una casa de unos '+top+' con 3.5% de enganche). Para una casa m\u00e1s cara, los prestamistas usan un pr\u00e9stamo convencional, que normalmente pide m\u00e1s enganche y mejor cr\u00e9dito.',
+  estSE:'Como trabaja por su cuenta, el prestamista usar\u00e1 el ingreso neto de sus declaraciones de impuestos (normalmente de los \u00faltimos 2 a\u00f1os), no su ingreso bruto. Eso puede cambiar este n\u00famero.',
+  estFine:'Esto es un estimado, no una aprobaci\u00f3n ni una oferta de pr\u00e9stamo. Su cr\u00e9dito, deudas y enganche pueden subir o bajar este n\u00famero. Sheila lo confirmar\u00e1 con usted.',
+  ofPrice:p=>'\u2248 '+p+'% del precio de compra',
+  ltv:p=>'LTV estimado: '+p+'%',
+  downLess:'Su enganche debe ser menor que el precio de compra.'
+}};
+
+/* header + footer text follow the language too */
+function applyChrome(){
+  document.title = (LANG()==='es' ? 'Solicite su pr\u00e9stamo | ' : 'Apply Online | ') + CONFIG.companyName;
+  document.documentElement.lang = LANG()==='es' ? 'es' : 'en';
+  document.querySelector('.hbadge span').textContent = ui('headerNC');
+  document.getElementById('legalFoot').innerHTML =
+    CONFIG.companyName + ' &nbsp;|&nbsp; ' + CONFIG.nmls + ' &nbsp;|&nbsp; ' + ui('eho') + '<br>' +
+    ui('footer1') + '<br>' + ui('footer2') + '<br>' +
+    (LANG()==='es' ? 'Sheila Duncan es corredora de bienes raíces, no un prestamista; el financiamiento lo dan prestamistas independientes con licencia.' : 'Sheila Duncan is a real estate broker, not a mortgage lender; financing is provided by independent licensed lenders.') + '<br>' +
+    'The Sheila Duncan Group &middot; 33434 8th Ave S, Ste 103, Federal Way, WA 98003 &middot; <a href="tel:+1'+CONFIG.phoneTel+'" style="color:#8a8992">'+CONFIG.phoneDisplay+'</a> &nbsp;\u00b7&nbsp; ' +
+    '<a href="'+CONFIG.privacyUrl+'" style="color:#8a8992;text-decoration:underline">' + (LANG()==='es'?'Privacidad':'Privacy') + '</a> &nbsp;\u00b7&nbsp; ' +
+    '<a href="'+CONFIG.termsUrl+'" style="color:#8a8992;text-decoration:underline">' + (LANG()==='es'?'T\u00e9rminos':'Terms') + '</a>';
+}
+
+/* ================================================================
+   WIZARD RENDERER
+   ================================================================ */
+var storyCard = null;
+/* v2.36.0 — first-screen test (→ "yes do this").
+   Last 30 days: 532 of 716 people who opened the loan app left in under 10 seconds without tapping anything (most from TikTok).
+   On a phone the first answer started at the bottom of the screen, under three info boxes, and the question never said what they get.
+     A = today's screen, unchanged.
+     B = what they get first ("Vea sus opciones para comprar casa"), the promises as three short checks, the buttons right under them,
+         the client story under the buttons, and the progress bar says "Paso 1 de 3 · Sobre usted" next to the percent.
+   Half of new visitors get each, kept on that phone (localStorage jag_apply_ab). ?ab=a / ?ab=b forces one (for checking).
+   Never for a teammate filling it in for a client. Each visitor's version is recorded once (event apply_ab, detail a|b); the owner's
+   "Salud de la app" compares how many tapped the first answer, gave their phone and sent the app in each version. */
+var AB_V = null;
+function abVar(){ return 'a'; }
+var AB_SENT = false;
+function abSection(steps, i){
+  /* B's progress label: 3 parts in the order of the questions — about you (to the rent), work and income, almost done (co-borrower, date of birth) */
+  var ids = steps.map(function(x){ return x.id; }), w = ids.indexOf('work'), c = -1;
+  ['coRelationLate','maritalLate','coName','coPhone','dob'].some(function(k){ var j = ids.indexOf(k); if(j > -1){ c = j; return true; } return false; });
+  var es = LANG()==='es';
+  if(w > -1 && i < w) return [1, es ? 'Sobre usted' : 'About you'];
+  if(c > -1 && i >= c) return [3, es ? 'Casi listo' : 'Almost done'];
+  return [2, es ? 'Su trabajo' : 'Your work'];
+}
+function renderStep(){
+  storyCard = null;
+  const steps = visibleSteps();
+  if(idx >= steps.length) idx = steps.length-1;
+  const s = steps[idx];
+  appEv('apply_step', s); appPartial(s); if(typeof resumeSave==='function') resumeSave(s);
+
+  // progress
+  if(idx===0){ progWrap.classList.add('hiddenv'); }
+  else{
+    progWrap.classList.remove('hiddenv');
+    const pct = Math.max(3, Math.round(idx/steps.length*90));
+    fill.style.width = pct+'%'; pctEl.textContent = pct+'%';
+    if(abVar()==='b'){ const sec = abSection(steps, idx); pctEl.textContent = (LANG()==='es' ? 'Paso '+sec[0]+' de 3 · ' : 'Step '+sec[0]+' of 3 · ')+sec[1]+' · '+pct+'%'; }
+    backBtn.style.visibility='visible';
+  }
+
+  const wrap = el('div','step');
+  if(PREFILL && !PREFILL.shown){
+    PREFILL.shown = true;
+    wrap.appendChild(el('div','okcard', '<span class="okic">'+IC.shield+'</span><div><b>'+(LANG()==='es' ? 'Ya tenemos '+PREFILL.carried+' de sus respuestas' : 'We already have '+PREFILL.carried+' of your answers')+'</b><span>'+
+      (LANG()==='es' ? 'Las pasamos de lo que ya nos contó. Puede regresar y cambiarlas cuando quiera.' : 'We carried them over from what you already told us. You can go back and change them anytime.')+'</span></div>'));
+  }
+  if(typeof RESUMED!=='undefined' && RESUMED && !RESUMED.shown){
+    RESUMED.shown = true;
+    const es_r = LANG()==='es';
+    const rc = el('div','okcard', '<span class="okic">'+IC.shield+'</span><div><b>'+(es_r ? 'Seguimos donde se quedó' : 'Picking up where you left off')+'</b><span>'+
+      (es_r ? 'Sus respuestas se guardaron en este teléfono. Puede regresar y cambiarlas cuando quiera. ' : 'Your answers were saved on this phone. You can go back and change them anytime. ')+
+      '<a href="#" class="resume-reset" style="color:inherit;text-decoration:underline">'+(es_r ? 'Empezar de nuevo' : 'Start over')+'</a></span></div>');
+    rc.querySelector('.resume-reset').addEventListener('click', function(e){ e.preventDefault(); resumeReset(); });
+    wrap.appendChild(rc);
+  }
+  var abStory = null, abB = s.badge && abVar()==='b';
+  if(s.badge && !AB_SENT && !HANDOFF){ AB_SENT = true; try{ if(!appAgent() && window.JagTrack) JagTrack.ev('apply_ab', { detail: abVar() }); }catch(e){} }
+  if(abB){
+    const es = LANG()==='es', ok = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+    wrap.appendChild(el('h1','title ab-h', es ? 'Vea sus opciones para comprar casa' : 'See your options to buy a home'));
+    wrap.appendChild(el('ul','ab-chk', [es ? 'Sin revisar su crédito' : 'No credit check', es ? 'Unos 5 minutos' : 'About 5 minutes', es ? 'Le llamamos hoy con sus opciones' : 'We call you today with your options']
+      .map(function(t){ return '<li>'+ok+'<span>'+t+'</span></li>'; }).join('')));
+    wrap.appendChild(el('p','question ab-q', es ? '¿Qué le gustaría hacer?' : 'What would you like to do?'));
+    if(!HANDOFF && window.JagStory) abStory = el('div','story-slot ab-story');
+  }
+  else if(s.badge){
+    const row = el('div','badges');
+    row.appendChild(el('div','badge', IC.clock + '<span>'+ui('badge3')+'</span>'));
+    wrap.appendChild(row);
+    wrap.appendChild(el('div','okcard', '<span class="okic">'+IC.shield+'</span><div><b>'+ui('badgeNC')+'</b><span>'+ui('okc')+'</span></div>'));
+    /* a real client's credit story : only for the client filling it in themselves, never on an agent hand-off */
+    if(!HANDOFF && window.JagStory){ const slot = el('div','story-slot'); wrap.appendChild(slot); storyCard = JagStory.mount(slot, { src:'apply', lang:LANG(), cta:'close' }); }
+  }
+  if(!abB) wrap.appendChild(el('h1','title', tx(s.titleFn ? s.titleFn(A) : s.title)));
+  if(s.question) wrap.appendChild(el('p','question', tx(s.question)));
+  if(s.hint) wrap.appendChild(el('p','hint', tx(s.hint)));
+  if(s.info){
+    const ic = el('div','infocard');
+    ic.appendChild(el('span','ii', s.info.icon||IC.bulb));
+    const tb = el('div');
+    tb.appendChild(el('b', null, esc(tx(s.info.title))));
+    tb.appendChild(el('p', null, esc(tx(s.info.body))));
+    ic.appendChild(tb);
+    wrap.appendChild(ic);
+  }
+
+  let validate = ()=>true;
+
+  /* ---------- single / multi choice ---------- */
+  if(s.type==='single' || s.type==='multi'){
+    const list = el('div');
+    const msg = el('p','msg', ui('selectOne'));
+    const note = el('div','notecard', IC.shield + '<span></span>');
+    function refreshNote(){
+      const t = s.notes && s.notes[A[s.key]];
+      if(t){ note.querySelector('span').textContent = tx(t); note.classList.add('show'); }
+      else note.classList.remove('show');
+    }
+    s.options.forEach(o=>{
+      const card = el('div','opt');
+      card.tabIndex = 0;
+      card.setAttribute('role', s.type==='single'?'radio':'checkbox');
+      card.innerHTML = (o.icon?'<span class="ic">'+o.icon+'</span>':'') +
+                       '<span class="lb">'+tx(o.lb||o.v)+'</span><span class="circ"></span>';
+      const selNow = s.type==='single'
+        ? A[s.key]===o.v
+        : Array.isArray(A[s.key]) && A[s.key].indexOf(o.v)>-1;
+      if(selNow) card.classList.add('sel');
+      function toggle(){
+        if(s.type==='single'){
+          A[s.key]=o.v;
+          list.querySelectorAll('.opt').forEach(c=>c.classList.remove('sel'));
+          card.classList.add('sel');
+        }else{
+          A[s.key]=Array.isArray(A[s.key])?A[s.key]:[];
+          const i=A[s.key].indexOf(o.v);
+          i>-1 ? A[s.key].splice(i,1) : A[s.key].push(o.v);
+          card.classList.toggle('sel');
+        }
+        msg.classList.remove('show');
+        card.setAttribute('aria-checked', card.classList.contains('sel'));
+        refreshNote();
+        if(s.key==='language'){ applyChrome(); if(storyCard) storyCard.setLang(LANG()); try{ if(!HANDOFF && window.JagLang) JagLang.choose(LANG(),{noReload:true}); }catch(e){} }
+      }
+      card.addEventListener('click',toggle);
+      card.addEventListener('keydown',e=>{ if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopPropagation();toggle();} });
+      list.appendChild(card);
+    });
+    wrap.appendChild(list); wrap.appendChild(note); wrap.appendChild(msg);
+    refreshNote();
+    validate = ()=>{
+      if(s.type==='multi') return true;                 // multi-select is optional
+      if(!A[s.key]){ msg.classList.add('show'); return false; }
+      return true;
+    };
+  }
+
+  /* ---------- currency ---------- */
+  if(s.type==='currency'){
+    const f = el('div','field');
+    f.innerHTML = '<label>'+tx(s.label)+'</label><div class="inrow">'+(s.noDollar?'':'<span class="pre">$</span>')+
+                  '<input inputmode="'+(s.decimal?'decimal':'numeric')+'" autocomplete="off" placeholder="'+tx(s.ph)+'"></div>';
+    const inp = f.querySelector('input');
+    const msg = el('p','msg', tx(s.err));
+    const help = el('p','helper','');
+    if(A[s.key]!=null && A[s.key]!=='') inp.value = s.decimal ? A[s.key] : fmtNum(A[s.key]);
+    function refreshHelp(){ if(s.helper) help.textContent = s.helper(A)||''; }
+    inp.addEventListener('input',()=>{
+      if(s.decimal){
+        let v = inp.value.replace(/[^0-9.]/g,'');
+        const dot = v.indexOf('.');
+        if(dot>-1) v = v.slice(0,dot+1) + v.slice(dot+1).replace(/\./g,'').slice(0,2);
+        v = v.slice(0,7);
+        A[s.key] = v; inp.value = v;
+      }else{
+        const d = digits(inp.value).slice(0,9);
+        A[s.key] = d===''?'':d;
+        inp.value = d===''?'':fmtNum(d);
+      }
+      f.classList.remove('err'); msg.classList.remove('show');
+      refreshHelp();
+    });
+    refreshHelp();
+    wrap.appendChild(f); wrap.appendChild(msg); wrap.appendChild(help);
+    validate = ()=>{
+      let bad=false, text=tx(s.err);
+      if(s.validate){
+        const r=s.validate(A);
+        if(r!==true){ bad=true; text=tx(r); }
+      }else{
+        const v = A[s.key];
+        const ok = s.allowZero ? (v!=='' && v!=null && +v>=0) : (+v>0);
+        if(!ok) bad=true;
+      }
+      if(bad){ msg.textContent=text; msg.classList.add('show'); f.classList.add('err'); inp.focus(); return false; }
+      return true;
+    };
+  }
+
+  /* ---------- name group ---------- */
+  if(s.type==='group'){
+    const parts = s.fields.map(fd=>{
+      const f = el('div','field');
+      f.innerHTML = '<label>'+tx(fd.label)+'</label><input autocomplete="off" placeholder="'+tx(fd.ph)+'">';
+      const inp=f.querySelector('input');
+      inp.value = A[fd.key]||'';
+      const msg = el('p','msg', tx(fd.err));
+      inp.addEventListener('input',()=>{
+        A[fd.key]=inp.value;
+        f.classList.remove('err'); msg.classList.remove('show');
+      });
+      wrap.appendChild(f); wrap.appendChild(msg);
+      return {f,msg,inp,fd};
+    });
+    validate = ()=>{
+      for(const p of parts){
+        if(p.fd.optional) continue;
+        if(!String(A[p.fd.key]||'').trim()){
+          p.msg.classList.add('show'); p.f.classList.add('err'); p.inp.focus(); return false;
+        }
+      }
+      return true;
+    };
+  }
+
+  /* ---------- date of birth: 3 dropdowns, no format confusion ---------- */
+  if(s.type==='dob'){
+    const months = ui('months');
+    function sel(opts, cur, phTxt){
+      const f = el('div','field');
+      f.innerHTML = '<select><option value="" disabled '+(cur?'':'selected')+'>'+phTxt+'</option>'+
+        opts.map(o=>'<option value="'+o.v+'"'+(String(cur)===String(o.v)?' selected':'')+'>'+o.lb+'</option>').join('')+
+        '</select><span class="chev">'+IC.chev+'</span>';
+      return f;
+    }
+    const now = new Date().getFullYear();
+    const mF = sel(months.map((m,i)=>({v:i+1,lb:m})), A[s.key+'M'], ui('dobMonth'));
+    const dF = sel(Array.from({length:31},(_,i)=>({v:i+1,lb:i+1})), A[s.key+'D'], ui('dobDay'));
+    const yF = sel(Array.from({length:now-17-1929},(_,i)=>({v:now-18-i,lb:now-18-i})), A[s.key+'Y'], ui('dobYear'));
+    const row = el('div','dobrow');
+    [mF,dF,yF].forEach(f=>row.appendChild(f));
+    const msg = el('p','msg', ui('dobErr'));
+    [mF,dF,yF].forEach((f,ix)=>{
+      f.querySelector('select').addEventListener('change',e=>{
+        A[s.key+(['M','D','Y'][ix])] = e.target.value;
+        f.classList.remove('err'); msg.classList.remove('show');
+      });
+    });
+    wrap.appendChild(row); wrap.appendChild(msg);
+    validate = ()=>{
+      const m=+A[s.key+'M'], d=+A[s.key+'D'], y=+A[s.key+'Y'];
+      let ok = m>=1&&m<=12&&d>=1&&d<=31&&y>1900;
+      if(ok){
+        const dt = new Date(y, m-1, d);
+        ok = dt.getMonth()===m-1 && dt.getDate()===d;
+      }
+      if(!ok){
+        [mF,dF,yF].forEach((f,ix)=>{ if(!A[s.key+(['M','D','Y'][ix])]) f.classList.add('err'); });
+        msg.classList.add('show'); return false;
+      }
+      A[s.key] = UI.en.months[m-1].slice(0,3)+' '+d+', '+y;
+      return true;
+    };
+  }
+
+  /* ---------- year select (job start year) ---------- */
+  if(s.type==='yearsel'){
+    const now = new Date().getFullYear();
+    const f = el('div','field');
+    f.innerHTML = '<select><option value="" disabled '+(A[s.key]?'':'selected')+'>'+ui('yearPH')+'</option>'+
+      Array.from({length:now-1984},(_,i)=>{ const y=now-i; return '<option'+(String(A[s.key])===String(y)?' selected':'')+'>'+y+'</option>'; }).join('')+
+      '<option'+(A[s.key]==='Before 1985'?' selected':'')+' value="Before 1985">'+ui('before1985')+'</option>'+
+      '</select><span class="chev">'+IC.chev+'</span>';
+    const msg = el('p','msg', ui('yearErr'));
+    f.querySelector('select').addEventListener('change',e=>{ A[s.key]=e.target.value; f.classList.remove('err'); msg.classList.remove('show'); });
+    wrap.appendChild(f); wrap.appendChild(msg);
+    validate = ()=>{
+      if(!A[s.key]){ f.classList.add('err'); msg.classList.add('show'); return false; }
+      return true;
+    };
+  }
+
+  /* ---------- simple tel (no consent block) ---------- */
+  if(s.type==='tel'){
+    const f = el('div','field');
+    f.innerHTML = '<label>'+tx(s.label)+'</label><input inputmode="tel" autocomplete="off" placeholder="'+tx(s.ph)+'">';
+    const inp=f.querySelector('input');
+    inp.value = fmtPhone(A[s.key]||'');
+    const msg = el('p','msg', tx(s.err));
+    inp.addEventListener('input',()=>{
+      inp.value = fmtPhone(inp.value);
+      A[s.key] = digits(inp.value);
+      f.classList.remove('err'); msg.classList.remove('show');
+    });
+    wrap.appendChild(f); wrap.appendChild(msg);
+    validate = ()=>{
+      if(digits(A[s.key]||'').length!==10){ msg.classList.add('show'); f.classList.add('err'); inp.focus(); return false; }
+      return true;
+    };
+  }
+
+  /* ---------- SSN / ITIN: encrypted, skippable ---------- */
+  if(s.type==='taxid'){
+    const f = el('div','field');
+    f.innerHTML = '<label>'+ui('taxLabel')+'</label><input inputmode="numeric" autocomplete="off" placeholder="000-00-0000">';
+    const inp=f.querySelector('input');
+    function fmtTax(d){ d=digits(d).slice(0,9);
+      if(d.length<4) return d;
+      if(d.length<6) return d.slice(0,3)+'-'+d.slice(3);
+      return d.slice(0,3)+'-'+d.slice(3,5)+'-'+d.slice(5); }
+    inp.value = fmtTax(A[s.key]||'');
+    if(CONFIG.demo){ inp.disabled = true; inp.placeholder = LANG()==='es' ? 'Desactivado en la vista previa' : 'Turned off in this preview'; }
+    const msg = el('p','msg', ui('taxErr'));
+    inp.addEventListener('input',()=>{
+      inp.value = fmtTax(inp.value);
+      A[s.key] = digits(inp.value);
+      A[s.key+'Skipped'] = false;
+      f.classList.remove('err'); msg.classList.remove('show');
+    });
+    const lock = el('p','helper', '\uD83D\uDD12 '+ui('taxLock'));
+    wrap.appendChild(f); wrap.appendChild(msg); wrap.appendChild(lock);
+
+    const skip = el('button','skipbtn', ui('taxSkip'));
+    skip.type='button';
+    skip.addEventListener('click',()=>{
+      A[s.key]=''; A[s.key+'Skipped']=true; appEv('apply_skip', s);
+      const steps2 = visibleSteps();
+      if(idx >= steps2.length-1){ finishAll(); }
+      else{ idx++; renderStep(); window.scrollTo({top:0,behavior:'smooth'}); }
+    });
+    wrap.appendChild(skip);
+
+    validate = ()=>{
+      if(!CONFIG.demo && digits(A[s.key]||'').length!==9){ msg.classList.add('show'); f.classList.add('err'); inp.focus(); return false; }
+      return true;
+    };
+  }
+
+  /* ---------- phone (with consent) ---------- */
+  if(s.type==='phone'){
+    const f = el('div','field');
+    f.innerHTML = '<label>'+tx(s.label)+'</label><input inputmode="tel" autocomplete="tel" placeholder="'+tx(s.ph)+'">';
+    const inp=f.querySelector('input');
+    inp.value = fmtPhone(A.phone||'');
+    const msg = el('p','msg', tx(s.err));
+    inp.addEventListener('input',()=>{
+      inp.value = fmtPhone(inp.value);
+      A.phone = digits(inp.value);
+      f.classList.remove('err'); msg.classList.remove('show');
+    });
+    wrap.appendChild(f); wrap.appendChild(msg);
+
+    const fine = el('div','fineprint');
+    fine.innerHTML = '<p>'+ui('fine1')+'</p><p>'+ui('fine2')(CONFIG.consentWho[LANG()==='es'?'es':'en'])+'</p>';
+    const consent = el('label','consent',
+      '<input type="checkbox" id="smsOK"'+(A.smsConsent?' checked':'')+'>'+
+      '<span>'+ui('smsOK')+'</span>');
+    fine.appendChild(consent);
+    wrap.appendChild(fine);
+    consent.querySelector('input').addEventListener('change',e=>{ A.smsConsent = e.target.checked; });
+
+    validate = ()=>{
+      if(digits(A.phone||'').length!==10){ msg.classList.add('show'); f.classList.add('err'); inp.focus(); return false; }
+      return true;
+    };
+  }
+
+  /* ---------- email ---------- */
+  if(s.type==='email'){
+    const f = el('div','field');
+    f.innerHTML = '<label>'+tx(s.label)+'</label><input type="email" autocomplete="email" placeholder="'+tx(s.ph)+'">';
+    const inp=f.querySelector('input');
+    inp.value = A.email||'';
+    const msg = el('p','msg', tx(s.err));
+    inp.addEventListener('input',()=>{ A.email=inp.value.trim(); f.classList.remove('err'); msg.classList.remove('show'); });
+    wrap.appendChild(f); wrap.appendChild(msg);
+    validate = ()=>{
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(A.email||'');
+      if(!ok){ msg.classList.add('show'); f.classList.add('err'); inp.focus(); return false; }
+      return true;
+    };
+  }
+
+  /* ---------- address ---------- */
+  if(s.type==='address'){
+    function zipState(z){
+      if(!/^\d{5}$/.test(z)) return '';
+      const p = +z.slice(0,3);
+      if(p===733||p===885||(p>=750&&p<=799)) return 'TX';
+      if(p>=700&&p<=714) return 'LA';
+      if(p>=730&&p<=749) return 'OK';
+      if(p>=716&&p<=729) return 'AR';
+      if(p>=870&&p<=884) return 'NM';
+      if(p>=900&&p<=961) return 'CA';
+      if(p>=320&&p<=349) return 'FL';
+      if(p>=100&&p<=149) return 'NY';
+      if(p>=600&&p<=629) return 'IL';
+      if(p>=300&&p<=319) return 'GA';
+      if(p>=800&&p<=816) return 'CO';
+      if(p>=850&&p<=865) return 'AZ';
+      return '';
+    }
+    function mkField(key,label,ph,autoc){
+      const f = el('div','field');
+      f.innerHTML = '<label>'+tx(label)+'</label><input autocomplete="'+(autoc||'off')+'" placeholder="'+tx(ph)+'">';
+      const inp=f.querySelector('input');
+      inp.value = A[key]||'';
+      const sync=()=>{ A[key]=inp.value; f.classList.remove('err'); };
+      inp.addEventListener('input',sync);
+      inp.addEventListener('change',sync);
+      return {f,inp};
+    }
+    const street = mkField('street',{en:'Address',es:'Direcci\u00f3n'},{en:'Street Address',es:'Calle y n\u00famero'},'address-line1');
+    const streetMsg = el('p','msg', ui('errStreet'));
+    street.inp.addEventListener('input',()=>streetMsg.classList.remove('show'));
+    const apt = mkField('apt',{en:'Apt. suite unit (optional)',es:'Apto., unidad (opcional)'},{en:'Apt. suite, unit',es:'Apto., unidad'},'address-line2');
+    const city = mkField('city',{en:'City (optional if ZIP entered)',es:'Ciudad (opcional con c\u00f3digo postal)'},{en:'City',es:'Ciudad'},'address-level2');
+    const cityMsg = el('p','msg', ui('errCity'));
+    city.inp.addEventListener('input',()=>cityMsg.classList.remove('show'));
+
+    const stField = el('div','field');
+    stField.innerHTML = '<label>'+ui('statePH')+'</label><select autocomplete="address-level1"><option value="" disabled '+(A.state?'':'selected')+'>'+ui('statePH')+'</option>'+
+      US_STATES.map(st=>'<option value="'+st+'"'+(A.state===st?' selected':'')+'>'+st+'</option>').join('')+
+      '</select><span class="chev">'+IC.chev+'</span>';
+    const stSel = stField.querySelector('select');
+    const stMsg = el('p','msg', ui('errState'));
+    stSel.addEventListener('change',()=>{ A.state=stSel.value; stField.classList.remove('err'); stMsg.classList.remove('show'); });
+
+    const zip = mkField('zip',{en:'Zip code',es:'C\u00f3digo postal'},{en:'Zip code (e.g. 98402)',es:'C\u00f3digo postal (ej. 98402)'},'postal-code');
+    zip.inp.inputMode='numeric';
+    const zipMsg = el('p','msg', ui('errZip'));
+    let zipLook = '';
+    function lookupZip(z){
+      if(!/^\d{5}$/.test(z) || z===zipLook) return;
+      zipLook = z;
+      const zs = zipState(z);
+      if(zs && !stSel.value){ A.state=zs; stSel.value=zs; stField.classList.remove('err'); stMsg.classList.remove('show'); }
+      if(!String(city.inp.value||'').trim()){
+        fetch('https://api.zippopotam.us/us/'+z).then(r=>r.ok?r.json():null).then(j=>{
+          const pl = j && j.places && j.places[0];
+          if(!pl) return;
+          if(!String(city.inp.value||'').trim() && pl['place name']){
+            city.inp.value = pl['place name']; A.city = pl['place name'];
+            city.f.classList.remove('err'); cityMsg.classList.remove('show');
+          }
+          const ab = pl['state abbreviation'];
+          if(ab && US_STATES.includes(ab)){ A.state = ab; stSel.value = ab; stField.classList.remove('err'); stMsg.classList.remove('show'); }
+        }).catch(()=>{});
+      }
+    }
+    function parseFullStreet(){
+      const raw = String(street.inp.value||'').trim();
+      const m = raw.match(/^(.+?)[,\s]+([A-Za-z .'-]{2,})[,\s]+([A-Za-z]{2})\s+(\d{5})(?:-\d{4})?$/) ||
+                raw.match(/^(.+?),\s*([A-Za-z .'-]{2,})\s+(\d{5})(?:-\d{4})?$/);
+      if(!m) return;
+      street.inp.value = m[1].trim(); A.street = street.inp.value;
+      if(!String(city.inp.value||'').trim()){ city.inp.value = m[2].trim(); A.city = city.inp.value; }
+      if(m.length===5){
+        const stUp = m[3].toUpperCase();
+        if(US_STATES.includes(stUp)){ stSel.value = stUp; A.state = stUp; }
+        if(!digits(zip.inp.value)){ zip.inp.value = m[4]; A.zip = m[4]; lookupZip(m[4]); }
+      }else if(m.length===4 && !digits(zip.inp.value)){
+        zip.inp.value = m[3]; A.zip = m[3]; lookupZip(m[3]);
+      }
+    }
+    street.inp.addEventListener('blur', parseFullStreet);
+    const onZip = ()=>{
+      const raw = String(zip.inp.value||'').trim();
+      const m5 = raw.match(/\b(\d{5})(?:-\d{4})?\b/);
+      zip.inp.value = m5 ? m5[1] : digits(raw).slice(0,5);
+      A.zip = zip.inp.value; zip.f.classList.remove('err'); zipMsg.classList.remove('show');
+      if(A.zip.length===5) lookupZip(A.zip);
+    };
+    zip.inp.addEventListener('input', onZip);
+    zip.inp.addEventListener('change', onZip);
+    if(digits(A.zip||'').length===5) lookupZip(digits(A.zip).slice(0,5));
+
+    [street.f,streetMsg,apt.f,city.f,cityMsg,stField,stMsg,zip.f,zipMsg].forEach(n=>wrap.appendChild(n));
+
+    validate = ()=>{
+      parseFullStreet();
+      A.street = String(street.inp.value||A.street||'').trim();
+      A.apt    = String(apt.inp.value||A.apt||'').trim();
+      A.city   = String(city.inp.value||A.city||'').trim();
+      A.zip    = digits(zip.inp.value||A.zip||'').slice(0,5);
+      const zs = zipState(A.zip);
+      A.state  = stSel.value || A.state || zs || '';
+      stSel.value = A.state;
+      let ok=true;
+      if(A.street.length<3){ street.f.classList.add('err'); streetMsg.classList.add('show'); ok=false; }
+      const hasZip = A.zip.length===5;
+      const hasCity = A.city.length>=2;
+      if(!hasZip && !hasCity){
+        zip.f.classList.add('err'); zipMsg.classList.add('show');
+        city.f.classList.add('err'); cityMsg.classList.add('show');
+        ok=false;
+      }
+      return ok;
+    };
+  }
+
+  /* ---------- next ---------- */
+  const btn = el('button','next', s.button==='confirm' ? ui('confirm') : ui('next'));
+  btn.id='nextBtn';
+  btn.addEventListener('click',()=>{
+    if(!validate()){ appEv('apply_err', s); return; }
+    try{ if(s.onNext) s.onNext(A); }catch(e){}
+    const steps2 = visibleSteps();
+    if(idx >= steps2.length-1){ finishAll(); }
+    else{ idx++; renderStep(); window.scrollTo({top:0,behavior:'smooth'}); }
+  });
+  wrap.appendChild(btn);
+  if(abStory){ wrap.appendChild(abStory); storyCard = JagStory.mount(abStory, { src:'apply', lang:LANG(), cta:'close' }); }   /* B: the client story under the buttons */
+  if(!HANDOFF) wrap.appendChild(el('p','helpline', ui('help1')+' <a href="tel:+1'+CONFIG.phoneTel+'">'+CONFIG.phoneDisplay+'</a>'));
+
+  stage.classList.remove('chat-mode');
+  stage.replaceChildren(wrap);
+  const firstInput = wrap.querySelector('input,select');
+  if(firstInput && window.innerWidth>640) firstInput.focus();
+}
+
+backBtn.addEventListener('click',()=>{
+  if(stage.classList.contains('chat-mode')){   // leaving the chat hand-off → back to last wizard screen
+    idx = visibleSteps().length-1;
+    renderStep();
+    return;
+  }
+  if(idx>0){ idx--; renderStep(); }
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter') return;
+  const nb = document.getElementById('nextBtn');
+  if(nb && !nb.disabled && document.activeElement.tagName!=='BUTTON') { e.preventDefault(); nb.click(); }
+});
+
+function esc(s){ return String(s||'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* ================================================================
+   SUBMISSION  (GHL inbound webhook -> contact in Sheila's CRM + email to Sheila)
+   ================================================================ */
+function buildPayload(){
+  const p = {
+    'Loan Goal': A.goal || '',
+    'Qualifying With': A.status || '',
+    'Preferred Language': A.language || '',
+    'First Name': A.first || '',
+    'Middle Name': A.middle || '',
+    'Last Name': A.last || '',
+    'Date of Birth': A.dob || '',
+    [A.status==='ITIN (Tax ID number)' ? 'ITIN' : 'SSN']: taxMask(A.taxId, A.taxIdSkipped),
+    'Phone': fmtPhone(A.phone||''),
+    'Email': A.email || '',
+    'Mailing Address': [A.street, A.apt, A.city, A.state, A.zip].filter(Boolean).join(', '),
+    'Years at Current Address': A.addrYears || '',
+    'Own or Rent': A.ownRent || '',
+    'Work Status': A.work || '',
+    'Gross Monthly Income': money(A.income),
+    'Monthly Debts': (A.debts!=null && A.debts!=='') ? money(A.debts) : '',
+    'SMS Consent': A.smsConsent ? 'Yes' : 'No'
+  };
+  if(A.addrYears==='Less than 2 years' && A.prevAddress) p['Previous Address'] = A.prevAddress;
+  if(A.ownRent==='Renting') p['Monthly Rent'] = money(A.rentAmt);
+  if(A.marital && A.hasCoBorrower==='Yes' && A.coRelation==='Spouse/Partner') p['Legally Married'] = A.marital;
+  if(A.status==='Work Permit (EAD)' && A.permitValid) p['Work Permit Status'] = A.permitValid;
+  if(A.work==='Employed'){
+    p['Employer'] = A.employer||''; p['Job Title'] = A.jobTitle||'';
+    p['Employer City'] = A.employerCity||'';
+    if(A.startYear) p['Job Start Year'] = A.startYear;
+    if(A.prevEmployer) p['Previous Employer'] = A.prevEmployer;
+    if(A.payType){
+      p['Pay Type'] = A.payType;
+      if(A.payType==='By the hour'){ p['Pay Rate'] = '$'+(A.payRate||'')+'/hr'; p['Hours per Week'] = A.hoursWeek||''; }
+      if(A.payType==='Salary'){ p['Salary'] = money(A.salaryAmt) + ' ' + (A.salaryPer||'').toLowerCase(); }
+    }
+  }
+  if(A.work==='Self-employed'){ p['Business Name'] = A.businessName||''; p['Business Type'] = A.businessType||''; }
+  if(A.tenure) p['Time at Job/Business'] = A.tenure;
+  p['Co-borrower'] = A.hasCoBorrower || '';
+  if(A.hasCoBorrower==='Yes'){
+    p['Co-borrower Name'] = ((A.coFirst||'')+' '+(A.coLast||'')).trim();
+    p['Co-borrower DOB'] = A.coDob || '';
+    p[A.coStatus==='ITIN (Tax ID number)' ? 'Co-borrower ITIN' : 'Co-borrower SSN'] = taxMask(A.coTaxId, A.coTaxIdSkipped);
+    p['Co-borrower Phone'] = fmtPhone(A.coPhone||'');
+    p['Co-borrower Relationship'] = A.coRelation || '';
+    p['Co-borrower Qualifying With'] = A.coStatus || '';
+    p['Co-borrower Work Status'] = A.coWork || '';
+    if(A.coWork==='Employed'){
+      p['Co-borrower Employer'] = A.coEmployer||'';
+      if(A.coStartYear) p['Co-borrower Job Start Year'] = A.coStartYear;
+      if(A.coPayType==='By the hour'){ p['Co-borrower Pay Rate'] = '$'+(A.coPayRate||'')+'/hr'; p['Co-borrower Hours per Week'] = A.coHoursWeek||''; }
+    }
+    p['Co-borrower Monthly Income'] = money(A.coIncome);
+    if(A.coDebts!=null && A.coDebts!=='') p['Co-borrower Monthly Debts'] = money(A.coDebts);
+  }
+  if(otherInc(A)>0){
+    p['Other Monthly Income'] = money(otherInc(A));
+    if(A.otherIncomeSrc) p['Other Income Source'] = A.otherIncomeSrc;
+  }
+  if(totalIncome() !== (+A.income||0)) p['Combined Monthly Income'] = money(totalIncome());
+  if(A.hasCoBorrower==='Yes' && ((A.debts!=null && A.debts!=='') || (A.coDebts!=null && A.coDebts!==''))) p['Combined Monthly Debts'] = money(totalDebts());
+  if(lowIncShown(A) && A.lowIncAction){
+    p['Low-Income Tip'] = ({ 'Add family member':'Saw the tip and added a family member',
+                             'Other income':'Saw the tip and added other income',
+                             'Continue alone':'Saw the tip and continued on their own' })[A.lowIncAction] || A.lowIncAction;
+  }
+  if(A.smsConsent) p['SMS Consent Wording'] = '[' + (LANG()==='es' ? 'Solicitud' : 'Application') + ', ' + new Date().toISOString().slice(0,10) + '] ' + ui('smsOK');
+  p['Submitted At'] = new Date().toLocaleString('en-US');
+  p['Source Page'] = location.href;
+
+  /* simple keys for mapping the contact in GHL, plus one ready-to-read summary for Sheila's email */
+  const summary = Object.keys(p).filter(function(k){ return p[k]!=='' && p[k]!=null && k!=='SMS Consent Wording'; })
+    .map(function(k){ return k+': '+p[k]; }).join('\n');
+  return Object.assign({
+    source: 'thesheiladuncangroup.com/home-loans',
+    subject: CONFIG.subjectPrefix + ' \u2014 ' + (A.first||'') + ' ' + (A.last||'') + ' (' + (A.goal||'') + ')',
+    first_name: A.first || '', last_name: A.last || '', email: A.email || '', phone: fmtPhone(A.phone||''),
+    sms_consent: A.smsConsent ? 'Yes' : 'No',
+    stage: 'complete',
+    headline: 'New home loan application \u2014 submitted in full',
+    tax_id: digits(A.taxId||'').length===9 ? fmtTaxFull(A.taxId) : '',
+    co_tax_id: (A.hasCoBorrower==='Yes' && digits(A.coTaxId||'').length===9) ? fmtTaxFull(A.coTaxId) : '',
+    summary: summary
+  }, p);
+}
+
+/* SSN / ITIN: the email only ever shows the last 4; the full number goes to the contact record in Sheila's CRM */
+function taxMask(v, skipped){ var d = digits(v||''); return d.length===9 ? ('\u2022\u2022\u2022-\u2022\u2022-'+d.slice(5)+' (full number saved on the contact in your CRM)') : (skipped ? 'Will provide by phone' : 'Not provided'); }
+function fmtTaxFull(v){ var d = digits(v||''); return d.slice(0,3)+'-'+d.slice(3,5)+'-'+d.slice(5); }
+
+/* POST to the GHL inbound webhook. If the browser blocks reading GHL's reply (CORS), send it again as a plain form post. */
+function sendLead(p){
+  if(CONFIG.demo) return Promise.resolve(true);
+  const url = CONFIG.webhookUrl;
+  if(!/^https?:\/\//.test(url)) return Promise.resolve(false);
+  return fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(p) })
+    .then(function(r){ return r.ok; })
+    .catch(function(){
+      const f = new URLSearchParams(); Object.keys(p).forEach(function(k){ f.append(k, p[k]==null ? '' : String(p[k])); });
+      return fetch(url, { method:'POST', mode:'no-cors', body:f }).then(function(){ return true; }).catch(function(){ return false; });
+    });
+}
+
+let SUBMITTED = false;
+async function finishAll(){
+  if(SUBMITTED) return;
+  SUBMITTED = true;
+  clearTimeout(partialIdleT);
+  progWrap.classList.remove('hiddenv');
+  fill.style.width='100%'; pctEl.textContent='100%';
+  backBtn.style.visibility='hidden';
+
+  const sending = el('div','step');
+  sending.appendChild(el('h1','title', ui('sendingTitle')));
+  sending.appendChild(el('p','hint', ui('sendingHint')));
+  stage.replaceChildren(sending);
+
+  let ok = false;
+  try{ ok = await Promise.race([sendLead(buildPayload()), new Promise(r=>setTimeout(()=>r(false), 12000))]); }catch(e){ ok = false; }
+
+  if(!ok){
+    SUBMITTED = false;
+    backBtn.style.visibility='visible';
+    const es = LANG()==='es', box = el('div','step done-card');
+    box.innerHTML = '<h1 class="title" style="text-align:center">'+esc(es ? 'No se pudo enviar' : 'That didn\u2019t go through')+'</h1>'
+      + '<p class="hint" style="text-align:center">'+esc(es ? 'Sus respuestas siguen aqu\u00ed. Intente de nuevo, o llame o env\u00ede un texto a Sheila.' : 'Your answers are still here. Try again, or call or text Sheila.')+'</p>';
+    const retry = el('button','next', esc(es ? 'Intentar de nuevo' : 'Try again')); retry.type='button';
+    retry.addEventListener('click', finishAll);
+    const call = el('a','next call-btn alt', esc(CONFIG.phoneDisplay)); call.href = 'tel:+1'+CONFIG.phoneTel; call.style.textDecoration='none';
+    const links = el('div','done-links'); links.appendChild(retry); links.appendChild(call);
+    box.appendChild(links);
+    stage.replaceChildren(box);
+    return;
+  }
+
+  APP_SENT = true; resumeClear();
+  const es = LANG()==='es';
+  const done = el('div','step done-card');
+  done.innerHTML = '<div class="done-check">'+IC.shield+'</div>'
+    + '<h1 class="title" style="text-align:center">'+ui('doneTitle')+'</h1>'
+    + '<p class="hint" style="text-align:center">'+esc(( (totalIncome()>0 && totalIncome()<CONFIG.QUALIFY.nurtureBelow) ? ui('doneBodySoon') : ui('doneBody') )(A.first||''))+'</p>'
+    + '<p class="hint" style="text-align:center;font-weight:700;color:#17161c">'+esc(A.smsConsent ? ui('lolaText') : ui('lolaEmail'))+'</p>';
+  const links = el('div','done-links');
+  /* send them on to Sheila's live MLS search while she reviews the application */
+  const homesTip = el('p','hint homes-tip', esc(es ? 'Mientras Sheila revisa su solicitud, empiece a ver casas en venta en el sur de Puget Sound.' : 'While Sheila reviews your application, start browsing homes for sale in the South Sound.'));
+  const homes = el('a','next call-btn homes-btn', esc(es ? 'Ver casas en venta \u2192' : 'Browse homes for sale \u2192')); homes.href = CONFIG.homesUrl; homes.target = '_blank'; homes.rel = 'noopener'; homes.style.textDecoration='none';
+  links.appendChild(homesTip); links.appendChild(homes);
+  const call = el('a','next call-btn call-alt', esc((es ? 'Llamar a Sheila \u00b7 ' : 'Call Sheila \u00b7 ')+CONFIG.phoneDisplay)); call.href = 'tel:+1'+CONFIG.phoneTel; call.style.textDecoration='none';
+  const home = el('a','done-back', esc(es ? 'Volver a The Sheila Duncan Group' : 'Back to The Sheila Duncan Group')); home.href = 'index.html';
+  links.appendChild(call); links.appendChild(home);
+  done.appendChild(links);
+  stage.replaceChildren(done);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function totalIncome(){ return (+A.income||0) + otherInc(A) + (A.hasCoBorrower==='Yes' ? (+A.coIncome||0) : 0); }
+function totalDebts(){ return (+A.debts||0) + (A.hasCoBorrower==='Yes' ? (+A.coDebts||0) : 0); }
+
+/* boot: opens in the client's default language (en); ?lang=es or ?lang=en forces one; the header button switches */
+var HANDOFF = null, APP_SENT = false, BACK_TO_CALLS = false;
+try{ var ql=new URLSearchParams(location.search).get('lang'), sl=localStorage.getItem('sheiladuncan_lang'); var DEF='en'; if(ql==='es'||(!ql&&sl==='es')||(!ql&&!sl&&DEF==='es')) A.language='Espa\u00f1ol'; else A.language='English'; }catch(e){ A.language=('en'==='es')?'Espa\u00f1ol':'English'; }
+applyChrome();
+(function(){
+  var b = document.getElementById('langBtn'); if(!b) return;
+  function label(){ b.textContent = LANG()==='es' ? 'English' : 'Espa\u00f1ol'; b.setAttribute('lang', LANG()==='es' ? 'en' : 'es'); }
+  label(); b.hidden = false;
+  b.addEventListener('click', function(){
+    A.language = LANG()==='es' ? 'English' : 'Espa\u00f1ol';
+    try{ localStorage.setItem('sheiladuncan_lang', LANG()); }catch(e){}
+    label(); applyChrome(); renderStep();
+  });
+})();
+
+var APP_DRAFT = null;
+function appAgent(){ return false; }
+function appEv(){}
+/* ---------- unfinished applications ----------
+   If someone leaves before submitting, whatever they typed is sent to Sheila so she can follow up.
+   Sent when they close / leave the page or go idle 10 minutes, once they've given a phone or email.
+   Only re-sent if they got further than last time; never after the full application goes in. */
+var PARTIAL_IDLE_MS = 10*60*1000, partialIdleT = null;
+function partialSentKey(){ return 'sheiladuncan_app_partial_sent'; }
+function partialContactOK(){ return digits(A.phone||'').length===10 || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(A.email||''); }
+function stepTitleEn(s){ try{ var t = s.titleFn ? s.titleFn(A) : s.title; return (t && (t.en||t)) || s.id; }catch(e){ return s.id; } }
+function sendPartial(why){
+  if(SUBMITTED || APP_SENT || !partialContactOK()) return;
+  var vs = visibleSteps(), s = vs[Math.min(idx, vs.length-1)]; if(!s) return;
+  var mark = s.id + '|' + idx;
+  var prev = null; try{ prev = JSON.parse(localStorage.getItem(partialSentKey())||'null'); }catch(e){}
+  if(prev && (prev.mark === mark || prev.n >= idx+1)) return;      // nothing new since the last one
+  try{ localStorage.setItem(partialSentKey(), JSON.stringify({ mark:mark, n:idx+1, at:Date.now() })); }catch(e){}
+  var stop = 'Step ' + (idx+1) + ' of ' + vs.length + ' — "' + stepTitleEn(s) + '"';
+  var pl = buildPayload();
+  pl.stage = 'incomplete';
+  pl.stopped_at = stop;
+  pl.subject = 'INCOMPLETE Home Loan Application — ' + ((A.first||'')+' '+(A.last||'')).trim() + ' (stopped at step ' + (idx+1) + ' of ' + vs.length + ')';
+  pl.headline = 'Incomplete home loan application — they stopped before submitting';
+  var lines = String(pl.summary||'').split('\n').filter(function(l){ return !/: (Not provided|\$0)$/.test(l); })
+    .map(function(l){ return l.replace(/^Submitted At:/, 'Last Activity:'); });
+  pl.summary = 'STOPPED AT: ' + stop + '\n' + (why==='idle' ? 'Went idle for 10 minutes' : 'Left the page') + ' without submitting.\n\n' + lines.join('\n');
+  try{
+    var url = CONFIG.webhookUrl; if(!/^https?:\/\//.test(url)) return;
+    var body = new URLSearchParams(); Object.keys(pl).forEach(function(k){ body.append(k, pl[k]==null ? '' : String(pl[k])); });
+    fetch(url, { method:'POST', body:body, keepalive:true, mode:'no-cors' }).catch(function(){});
+  }catch(e){}
+}
+function appPartial(){
+  clearTimeout(partialIdleT);
+  if(SUBMITTED || APP_SENT) return;
+  partialIdleT = setTimeout(function(){ sendPartial('idle'); }, PARTIAL_IDLE_MS);
+}
+var PREFILL = null;
+var typeSaveT = null, lastPartial = '';
+
+var RESUMED = null;
+function resumeKey(){ return 'sheiladuncan_app_resume'; }
+function resumeSave(s){
+  if(appAgent() || SUBMITTED || APP_SENT || !s || idx < 1) return;
+  try{
+    var vs = visibleSteps();
+    var keep = {}; Object.keys(A).forEach(function(k){ if(k!=='taxId' && k!=='coTaxId' && A[k]!=null && A[k]!=='') keep[k] = A[k]; });
+    localStorage.setItem(resumeKey(), JSON.stringify({ v:1, at:Date.now(), step:s.id, n:idx+1, of:vs.length, d:APP_DRAFT, A:keep }));
+  }catch(e){}
+}
+(function(){
+  if(appAgent()) return;
+  function curStepObj(){ var vs = visibleSteps(); return vs[Math.min(idx, vs.length-1)] || null; }
+  if(typeof stage !== 'undefined' && stage){
+    stage.addEventListener('input', function(){
+      clearTimeout(typeSaveT);
+      typeSaveT = setTimeout(function(){ var s = curStepObj(); if(s){ resumeSave(s); appPartial(s); } }, 450);
+    });
+    stage.addEventListener('change', function(){
+      var s = curStepObj(); if(s){ resumeSave(s); appPartial(s); }
+    });
+  }
+  function flushDraft(){ var s = curStepObj(); if(s){ resumeSave(s); sendPartial('left'); } }
+  document.addEventListener('visibilitychange', function(){ if(document.hidden) flushDraft(); });
+  window.addEventListener('pagehide', flushDraft);
+})();
+function resumeClear(){ try{ localStorage.removeItem(resumeKey()); }catch(e){} }
+function resumeReset(){
+  resumeClear();
+  var lang = A.language; Object.keys(A).forEach(function(k){ delete A[k]; }); if(lang) A.language = lang;
+  RESUMED = null; idx = 0; lastPartial = ''; try{ localStorage.removeItem(partialSentKey()); }catch(e){}
+  try{ if(window.JagTrack) JagTrack.ev('apply_resume_reset', {}); }catch(e){}
+  renderStep(); window.scrollTo({top:0,behavior:'smooth'});
+}
+(function(){
+  if(appAgent()) return;
+  var r = null; try{ r = JSON.parse(localStorage.getItem(resumeKey())||'null'); }catch(e){}
+  if(!r || r.v!==1 || !r.A || !r.step) return;
+  if(Date.now() - (+r.at||0) > 14*24*3600e3){ resumeClear(); return; }
+  var explicitLang = false; try{ var q=new URLSearchParams(location.search).get('lang'); explicitLang = (q==='es'||q==='en'); }catch(e){}
+  Object.keys(r.A).forEach(function(k){ if(k==='language' && explicitLang) return; A[k] = r.A[k]; });
+  var vs = visibleSteps(), at = vs.findIndex(function(s){ return s.id === r.step; });
+  if(at < 1){ resumeClear(); Object.keys(r.A).forEach(function(k){ if(k!=='language') delete A[k]; }); return; }
+  // an SSN / ITIN screen they already passed (the number is never saved) gets asked again, unless they chose "by phone"
+  for(var i=0; i<at; i++){ var s=vs[i]; if(!CONFIG.demo && s.type==='taxid' && digits(A[s.key]||'').length!==9 && !A[s.key+'Skipped']){ at = i; break; } }
+  idx = at; RESUMED = { step: vs[at].id };
+  applyChrome();
+  try{ var lb=document.getElementById('langBtn'); if(lb && !lb.hidden){ lb.textContent = LANG()==='es' ? 'English' : 'Español'; lb.setAttribute('lang', LANG()==='es' ? 'en' : 'es'); } }catch(e){}
+  try{ if(window.JagTrack) JagTrack.ev('apply_resume', {detail: vs[at].id}); }catch(e){}
+})();
+
+renderStep();
+</script>
+</body>
+</html>
