@@ -776,11 +776,11 @@ const STEPS = [
   { id:'employerW2', type:'group', when:a=>a.work==='Employed',
     title:{en:'Where do you work?', es:'\u00bfD\u00f3nde trabaja?'},
     fields:[
-      {key:'employer', label:{en:'Company name',es:'Nombre de la empresa'}, ph:{en:'e.g. MultiCare',es:'ej. MultiCare'},
+      {key:'employer', label:{en:'Company name',es:'Nombre de la empresa'}, ph:{en:'e.g. Providence',es:'ej. Providence'},
        err:{en:'Please enter your employer\u2019s name.', es:'Por favor ingrese el nombre de su empleador.'}},
       {key:'jobTitle', label:{en:'What do you do there?',es:'\u00bfQu\u00e9 hace ah\u00ed?'}, ph:{en:'e.g. Site supervisor',es:'ej. Cocinero'},
        err:{en:'Please enter your job title.', es:'Por favor ingrese su puesto.'}},
-      {key:'employerCity', label:{en:'City where you work',es:'Ciudad donde trabaja'}, ph:{en:'e.g. Tacoma',es:'ej. Tacoma'},
+      {key:'employerCity', label:{en:'City where you work',es:'Ciudad donde trabaja'}, ph:{en:'e.g. Seattle',es:'ej. Seattle'},
        err:{en:'Please enter the city where you work.', es:'Por favor ingrese la ciudad donde trabaja.'}}
     ]},
 
@@ -807,7 +807,7 @@ const STEPS = [
           es:'El prestamista quiere ver 2 a\u00f1os de historial de trabajo. Si tuvo tiempo sin trabajar (lesi\u00f3n, maternidad, entre trabajos), es normal \u2014 solo menci\u00f3nelo.'},
     fields:[
       {key:'prevEmployer', label:{en:'Previous job and about how long',es:'Trabajo anterior y cu\u00e1nto tiempo'},
-       ph:{en:'e.g. MultiCare \u2014 10 months',es:'ej. MultiCare \u2014 10 meses'},
+       ph:{en:'e.g. Providence \u2014 10 months',es:'ej. Providence \u2014 10 meses'},
        err:{en:'Please tell us where you worked before \u2014 or write "time off".', es:'Por favor d\u00edganos d\u00f3nde trabajaba antes \u2014 o escriba "sin trabajar".'}}
     ]},
 
@@ -984,7 +984,7 @@ const STEPS = [
   { id:'coEmployer', type:'group', when:a=>a.hasCoBorrower==='Yes'&&a.coWork==='Employed',
     titleFn:function(a){ var r=coRef(a); return {en:'Where does '+r.en+' work?', es:'\u00bfD\u00f3nde trabaja '+r.es+'?'}; },
     fields:[
-      {key:'coEmployer', label:{en:'Their employer',es:'Su empleador'}, ph:{en:'e.g. MultiCare',es:'ej. MultiCare'},
+      {key:'coEmployer', label:{en:'Their employer',es:'Su empleador'}, ph:{en:'e.g. Providence',es:'ej. Providence'},
        err:{en:'Please enter their employer\u2019s name.', es:'Por favor ingrese el nombre de su empleador.'}}
     ]},
 
@@ -1159,7 +1159,7 @@ en:{
   qSpouse:'Will your spouse be joining you on this loan?',
   qCob:'Will anyone else be joining you on the loan — like a parent, sibling, or partner?',
   cobYes:"Perfect. A co-borrower's income can raise how much you qualify for — we'll grab their details on our call.",
-  qArea:"What's the city and state or the 5-digit zip code of the property you're interested in?", phArea:'e.g. Tacoma, WA or 98402',
+  qArea:"What's the city and state or the 5-digit zip code of the property you're interested in?", phArea:'e.g. Seattle, WA or 98101',
   qSameProp:'Is the property being financed the same as your mailing address?',
   qPropAddr:"What's the property address?",
   qBest:"Last one — when's the best time for our team to reach you?",
@@ -1203,7 +1203,7 @@ en:{
   doneCall:'See homes for sale',
   doneBack:'Back to the home you were looking at',
   doneUpTo:p=>'See homes up to '+p,
-  lkH:'Start looking at homes in your range',lkP:(a,p)=>'Homes'+(a?' in and around '+a:' in the South Sound')+' up to '+p+'. Swipe through them like videos and tap the heart on the ones you like.',lkPx:a=>'Homes'+(a?' in and around '+a:' in the South Sound')+'. Swipe through them like videos and tap the heart on the ones you like.',
+  lkH:'Start looking at homes in your range',lkP:(a,p)=>'Homes'+(a?' in and around '+a:' in the Seattle area')+' up to '+p+'. Swipe through them like videos and tap the heart on the ones you like.',lkPx:a=>'Homes'+(a?' in and around '+a:' in the Seattle area')+'. Swipe through them like videos and tap the heart on the ones you like.',
   lkReels:'Watch homes in Reels',lkList:'See them as a list',lkSave:'Tip: homes you save with the heart go to your account, and we let you know if the price drops.',lkVid:'Video',
   estK:'Your estimate',
   estP:'Based on the income you shared, you could qualify for a home in this price range.',
@@ -1251,7 +1251,7 @@ es:{
   qSpouse:'\u00bfSu c\u00f3nyuge estar\u00e1 en el pr\u00e9stamo con usted?',
   qCob:'\u00bfAlguien m\u00e1s estar\u00e1 en el pr\u00e9stamo con usted — como un padre, hermano o pareja?',
   cobYes:'Perfecto. El ingreso de un co-prestatario puede aumentar cu\u00e1nto califica — tomaremos sus datos en la llamada.',
-  qArea:'\u00bfCu\u00e1l es la ciudad y estado o el c\u00f3digo postal de 5 d\u00edgitos de la propiedad que le interesa?', phArea:'ej. Tacoma, WA o 98402',
+  qArea:'\u00bfCu\u00e1l es la ciudad y estado o el c\u00f3digo postal de 5 d\u00edgitos de la propiedad que le interesa?', phArea:'ej. Seattle, WA o 98101',
   qSameProp:'\u00bfLa propiedad a financiar es la misma que su direcci\u00f3n postal?',
   qPropAddr:'\u00bfCu\u00e1l es la direcci\u00f3n de la propiedad?',
   qBest:'\u00daltima pregunta — \u00bfcu\u00e1l es el mejor horario para que nuestro equipo le llame?',
@@ -1295,7 +1295,7 @@ es:{
   doneCall:'Ver casas en venta',
   doneBack:'Volver a la casa que estaba viendo',
   doneUpTo:p=>'Ver casas hasta '+p,
-  lkH:'Empiece a ver casas en su rango',lkP:(a,p)=>'Casas'+(a?' en '+a+' y alrededores':' en el sur de Puget Sound')+' de hasta '+p+'. Véalas como videos y toque el corazón en las que le gusten.',lkPx:a=>'Casas'+(a?' en '+a+' y alrededores':' en el sur de Puget Sound')+'. Véalas como videos y toque el corazón en las que le gusten.',
+  lkH:'Empiece a ver casas en su rango',lkP:(a,p)=>'Casas'+(a?' en '+a+' y alrededores':' en el área de Seattle')+' de hasta '+p+'. Véalas como videos y toque el corazón en las que le gusten.',lkPx:a=>'Casas'+(a?' en '+a+' y alrededores':' en el área de Seattle')+'. Véalas como videos y toque el corazón en las que le gusten.',
   lkReels:'Ver casas en Reels',lkList:'Verlas en lista',lkSave:'Tip: las casas que marque con el corazón se guardan en su cuenta y le avisamos si bajan de precio.',lkVid:'Video',
   estK:'Su estimado',
   estP:'Con base en el ingreso que nos comparti\u00f3, podr\u00eda calificar para una casa en este rango de precio.',
@@ -1733,7 +1733,7 @@ function renderStep(){
     const stMsg = el('p','msg', ui('errState'));
     stSel.addEventListener('change',()=>{ A.state=stSel.value; stField.classList.remove('err'); stMsg.classList.remove('show'); });
 
-    const zip = mkField('zip',{en:'Zip code',es:'C\u00f3digo postal'},{en:'Zip code (e.g. 98402)',es:'C\u00f3digo postal (ej. 98402)'},'postal-code');
+    const zip = mkField('zip',{en:'Zip code',es:'C\u00f3digo postal'},{en:'Zip code (e.g. 98101)',es:'C\u00f3digo postal (ej. 98101)'},'postal-code');
     zip.inp.inputMode='numeric';
     const zipMsg = el('p','msg', ui('errZip'));
     let zipLook = '';
@@ -1918,7 +1918,7 @@ function buildPayload(){
   const summary = Object.keys(p).filter(function(k){ return p[k]!=='' && p[k]!=null && k!=='SMS Consent Wording'; })
     .map(function(k){ return k+': '+p[k]; }).join('\n');
   return Object.assign({
-    source: 'thesheiladuncangroup.com/home-loans',
+    source: 'sheiladuncangroup.com/home-loans',
     subject: CONFIG.subjectPrefix + ' \u2014 ' + (A.first||'') + ' ' + (A.last||'') + ' (' + (A.goal||'') + ')',
     first_name: A.first || '', last_name: A.last || '', email: A.email || '', phone: fmtPhone(A.phone||''),
     sms_consent: A.smsConsent ? 'Yes' : 'No',
@@ -1988,7 +1988,7 @@ async function finishAll(){
     + '<p class="hint" style="text-align:center;font-weight:700;color:#17161c">'+esc(A.smsConsent ? ui('lolaText') : ui('lolaEmail'))+'</p>';
   const links = el('div','done-links');
   /* send them on to Sheila's live MLS search while she reviews the application */
-  const homesTip = el('p','hint homes-tip', esc(es ? 'Mientras Sheila revisa su solicitud, empiece a ver casas en venta en el sur de Puget Sound.' : 'While Sheila reviews your application, start browsing homes for sale in the South Sound.'));
+  const homesTip = el('p','hint homes-tip', esc(es ? 'Mientras Sheila revisa su solicitud, empiece a ver casas en venta en el área de Seattle.' : 'While Sheila reviews your application, start browsing homes for sale in the Seattle area.'));
   const homes = el('a','next call-btn homes-btn', esc(es ? 'Ver casas en venta \u2192' : 'Browse homes for sale \u2192')); homes.href = CONFIG.homesUrl; homes.target = '_blank'; homes.rel = 'noopener'; homes.style.textDecoration='none';
   links.appendChild(homesTip); links.appendChild(homes);
   const call = el('a','next call-btn call-alt', esc((es ? 'Llamar a Sheila \u00b7 ' : 'Call Sheila \u00b7 ')+CONFIG.phoneDisplay)); call.href = 'tel:+1'+CONFIG.phoneTel; call.style.textDecoration='none';
